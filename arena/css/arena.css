@@ -443,8 +443,9 @@ main { padding: 20px 0 64px; }
 .today-wrap:hover .fav-star { transform: translateY(-2px); }
 .fav-star {
   position: absolute;
-  top: 15px;
-  left: 15px;
+  /* Under the name: card padding 18 + the name's 26px line + 6. */
+  top: 50px;
+  left: 18px; /* in line with the name */
   width: 32px;
   height: 32px;
   padding: 0;
@@ -460,17 +461,18 @@ main { padding: 20px 0 64px; }
 }
 .fav-star .icon { width: 18px; height: 18px; }
 .fav-star[aria-pressed="true"] { color: var(--accent-text); }
-/* The name goes on its own line under the star (and the challenge button),
+/* The name goes on its own line above the star (and the challenge button),
    beside the logo, so it never shares a line with them and is never cut off.
-   The blurb runs the card's full width under the logo. A grid, with tc-text
-   unwrapped, so the name and blurb can sit in different rows. */
+   The buttons sit in the room left under it (their top is set to clear it),
+   and the blurb runs the card's full width under the logo. A grid, with
+   tc-text unwrapped, so the name and blurb can sit in different rows. */
 .today-wrap .tc-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 12px;
 }
 .today-wrap .tc-text { display: contents; }
-.today-wrap .tc-name { grid-column: 1; grid-row: 1; margin-top: 34px; }
+.today-wrap .tc-name { grid-column: 1; grid-row: 1; margin-bottom: 40px; }
 .today-wrap .tc-logo { grid-column: 2; grid-row: 1; }
 .today-wrap .tc-blurb { grid-column: 1 / -1; grid-row: 2; }
 @media (prefers-reduced-motion: reduce) {
@@ -1639,8 +1641,8 @@ a.week-band:hover { border-color: var(--muted); color: var(--text); }
    one-time promotion card */
 .challenge-btn {
   position: absolute;
-  top: 15px;
-  left: 53px;
+  top: 50px; /* level with the star, under the name */
+  left: 56px;
   width: 32px;
   height: 32px;
   padding: 0;
