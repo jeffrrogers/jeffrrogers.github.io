@@ -9443,7 +9443,7 @@ r+=o*10+n}}for(s=f.c,o=s.length,m=0,q=0;q<s.length;s.length===o||(0,A.q)(s),++q)
 if(b.p(0,p))m+=p.length*5}for(s=A.c4(i,i.r,A.r(i).c),o=s.$ti.c,l=0;s.n();){n=s.d
 l+=(n==null?o.a(n):n).length*15}k=!g&&B.b.cY(j,b.gdj(b))
 j=e?60:0
-if(k)s=A.b9i(a,d===B.bx?B.pB:B.pI)
+if(k)s=A.b9i(a,d===B.bx?B.pH:B.px)
 else s=0
 return new A.akz(r,m,l,j,s,i.a===0&&!e)},
 akz:function akz(a,b,c,d,e,f){var _=this
@@ -30358,7 +30358,7 @@ var $async$a3J=A.x(function(c,d){if(c===1)return A.t(d,r)
 for(;;)switch(s){case 0:p=A
 o=A
 s=3
-return A.n(A.zJ("finished",[a,B.Q.fH(b,null)],B.px),$async$a3J)
+return A.n(A.zJ("finished",[a,B.Q.fH(b,null)],B.py),$async$a3J)
 case 3:q=p.aWA(o.aEd(d))
 s=1
 break
@@ -33903,7 +33903,7 @@ case 2:if(o.r===B.cU)A.a7(B.fo)
 o.r=B.a81
 q=4
 s=7
-return A.n(A.de(o.d.decode(),t.X).Ch(B.pA),$async$tF)
+return A.n(A.de(o.d.decode(),t.X).Ch(B.pB),$async$tF)
 case 7:q=1
 s=6
 break
@@ -50683,7 +50683,7 @@ gmZ(){return null},
 gqC(){return null},
 glX(){return!0},
 giM(){return!0},
-gjx(){return B.pz},
+gjx(){return B.pA},
 uJ(a,b,c){var s=this
 return new A.Ar(s.oP,s.va,s.qV,s.c0,null)},
 oy(a,b,c,d){return A.bK(a,B.jQ,t.w).w.ax?d:new A.dN(A.eJ(B.dy,b,null),!1,d,null)}}
@@ -51047,7 +51047,7 @@ A.TE.prototype={
 gmZ(){return B.JH},
 gov(){return!0},
 gqC(){return"Dismiss"},
-gjx(){return B.pz},
+gjx(){return B.pA},
 uJ(a,b,c){return new A.TD(this.jZ,this.jl,this.v9,null)},
 oy(a,b,c,d){var s,r
 if(A.bK(a,B.jQ,t.w).w.ax)return d
@@ -51095,7 +51095,7 @@ A.fS.prototype={
 J(){return"MenuAction."+this.b}}
 A.OP.prototype={
 gjx(){return B.Ll},
-gCc(){return B.py},
+gCc(){return B.pz},
 giM(){return!1},
 gov(){return!0},
 gmZ(){return B.oZ},
@@ -51175,7 +51175,7 @@ p.push(new A.hn(r,"Hints unlock as you go","A third of the way through, start nu
 p.push(new A.hn(r,"Stuck? Letter hints","Once you have found three-quarters of the words -- or any time after 6pm Eastern -- a letter hints switch appears at the top of the Words list. Turn it on and the blanks show the first letter of each word you still need, with more letters for longer words. Turn it off again whenever you like. Using them costs 60 points, once per board. Each length in the Words list also has a Reveal a word button, for 15 points a letter.",s))
 p.push(new A.hn(r,"\ud83c\udf41  Letters on a leaf are done","Once no word you still need can be traced through a letter, its tile drops away and it sits on a red maple leaf. The board quietly narrows to what is left -- and a letter on a leaf still works perfectly well for a bonus word.",s))
 p.push(new A.hn(r,"\u2b50  Bonus words","Obscure words are accepted but never required. They count as extra credit, 5 points a letter, and are not part of the list you have to finish.",s))
-p.push(new A.hn(r,"Points and the clock","Words on the list earn 10 points a letter, plus 25 for words of 6 letters or more. Solve quickly for a time bonus of up to 300, which runs out after 15 minutes on the Daily and 5 on the Mini. Solve without any help to multiply your score by 1.25. Giving up costs 15 points a letter for each word you had left, but running out of time on a time limit costs nothing. Your score shows when the board ends.",s))
+p.push(new A.hn(r,"Points and the clock","Words on the list earn 10 points a letter, plus 25 for words of 6 letters or more. Solve quickly for a time bonus of up to 300, which runs out after 20 minutes on the Daily and 10 on the Mini. Solve without any help to multiply your score by 1.25. Giving up costs 15 points a letter for each word you had left, but running out of time on a time limit costs nothing. Your score shows when the board ends.",s))
 p.push(new A.hn(r,"\ud83c\udf41  The Canuckle word","Every puzzle, Daily and Mini, is built around a word that has been a Canuckle answer. Find it and it is marked with a leaf.",s))
 p.push(new A.hn(r,"Prefer tapping?","Tap a letter, then tap each next one. Tap the last letter again to submit. Dragging is not required.",s))
 p.push(new A.hn(r,"On a keyboard?","Type the word and press Enter. The board finds a path for your letters and stops at any letter it cannot add. Backspace removes a letter, Esc clears, and Space rotates the board.",s))
@@ -52167,7 +52167,7 @@ s=o.f
 if(s)k.push(n.$2("No hints \xd71.25","+"+A.lE(o.gwp()-o.gDn())))
 k.push(n.$3$strong("Total",A.lE(o.gwp()),!0))
 n=A.a([],t.s)
-if(j===0)n.push("Solve within "+B.e.b2((q.d===B.bx?B.pB:B.pI).a,6e7)+" minutes for a time bonus of up to 300.")
+if(j===0)n.push("Solve within "+B.e.b2((q.d===B.bx?B.pH:B.px).a,6e7)+" minutes for a time bonus of up to 300.")
 if(!s)n.push("Solve with no help to multiply your score by 1.25.")
 r=n.length===0?p:B.b.ar(n," ")
 if(r!=null)k.push(new A.aV(B.pN,A.V(r,p,p,p,p,A.a1(p,p,m.cx,p,p,p,p,p,"ClearSans",p,p,13,p,p,p,p,1.3,!0,p,p,p,p,p,p,p,p),p,p),p))
@@ -54756,7 +54756,7 @@ ax7(a,b,c){var s=0,r=A.w(c),q,p=this,o
 var $async$wk=A.x(function(d,e){if(d===1)return A.t(e,r)
 for(;;)switch(s){case 0:o=A.cx()
 s=3
-return A.n(p.giu().nv(new A.aaN(p,o,a),5,B.pA,t.P),$async$wk)
+return A.n(p.giu().nv(new A.aaN(p,o,a),5,B.pB,t.P),$async$wk)
 case 3:q=o.aY()
 s=1
 break
@@ -57250,7 +57250,7 @@ if(s!=null&&s.a!=null)return
 r=this.w
 if(r){p.z=B.aS
 q=p.kv(1,B.f3,B.pw)}else{p.z=B.aS
-q=p.kv(0,B.fI,B.py)}q.bK(new A.asv(this,r),t.H)},
+q=p.kv(0,B.fI,B.pz)}q.bK(new A.asv(this,r),t.H)},
 agu(a){this.P(new A.asA(this,a))},
 I(b0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5=this,a6=null,a7=a5.a,a8=a7.w==null,a9=!a8
 a7=a7.y
@@ -64171,10 +64171,10 @@ i=q.gaW()
 m=k.a=l.e
 p=l.d
 if(p!=null&&r!==p.b){if(m!=null&&m.b!=null)m.aE()
-k.a=A.c3(B.pH,new A.aBt(l))}l.P(new A.aBu(k,l,new A.k(q.a,r),new A.k(n-i.a,s-r)))},
+k.a=A.c3(B.pI,new A.aBt(l))}l.P(new A.aBu(k,l,new A.k(q.a,r),new A.k(n-i.a,s-r)))},
 I(a){var s,r=null,q=this.d,p=q.b
 q=q.a
-s=this.e!=null?B.pH:B.B
+s=this.e!=null?B.pI:B.B
 return A.aKH(new A.Q0(this.f,r),B.a6,s,r,r,q,p,r)}}
 A.aBt.prototype={
 $0(){var s=this.a
@@ -102701,28 +102701,28 @@ B.er=new A.aC(1e6)
 B.d_=new A.aC(1e7)
 B.pw=new A.aC(12e4)
 B.Lb=new A.aC(12e5)
+B.px=new A.aC(12e8)
 B.kL=new A.aC(125e3)
 B.Lc=new A.aC(13e5)
 B.Ld=new A.aC(14e4)
 B.Le=new A.aC(15e3)
 B.Lf=new A.aC(15e5)
-B.px=new A.aC(15e6)
+B.py=new A.aC(15e6)
 B.Lg=new A.aC(16667)
 B.es=new A.aC(167e3)
-B.py=new A.aC(18e4)
+B.pz=new A.aC(18e4)
 B.dB=new A.aC(18e5)
 B.Lh=new A.aC(18e7)
 B.Li=new A.aC(2e4)
 B.ab=new A.aC(2e5)
 B.fO=new A.aC(2e6)
-B.pz=new A.aC(22e4)
+B.pA=new A.aC(22e4)
 B.Lj=new A.aC(225e3)
 B.Lk=new A.aC(25e4)
 B.Ll=new A.aC(26e4)
 B.Lm=new A.aC(2961926e3)
 B.cw=new A.aC(3e5)
-B.pA=new A.aC(3e7)
-B.pB=new A.aC(3e8)
+B.pB=new A.aC(3e7)
 B.pC=new A.aC(32e4)
 B.pD=new A.aC(32e5)
 B.kM=new A.aC(35e4)
@@ -102738,14 +102738,14 @@ B.fP=new A.aC(5e5)
 B.im=new A.aC(5e6)
 B.Lr=new A.aC(55e4)
 B.fQ=new A.aC(6e5)
+B.pH=new A.aC(6e8)
 B.Ls=new A.aC(65e4)
-B.pH=new A.aC(7e4)
+B.pI=new A.aC(7e4)
 B.Lt=new A.aC(7e5)
 B.Lu=new A.aC(76e4)
 B.c8=new A.aC(8e6)
 B.Lv=new A.aC(864e8)
 B.Lw=new A.aC(9e4)
-B.pI=new A.aC(9e8)
 B.Lx=new A.aC(-38e3)
 B.Ly=new A.a8s(0,"tonalSpot")
 B.Lz=new A.ev(0,0,0,0)
@@ -103218,7 +103218,7 @@ B.PE=s([B.MW,B.N9,B.Nb,B.MK,B.N8],t.o6)
 B.xq=new A.k(0,6)
 B.Fd=new A.dg(0,B.bj,B.p7,B.xq,18)
 B.PF=s([B.Fd],t.sq)
-B.PG=s([B.im,B.px],A.a4("p<aC>"))
+B.PG=s([B.im,B.py],A.a4("p<aC>"))
 B.qW=s(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],t.s)
 B.PI=s([0.5,0.5],t.n)
 B.Fy=new A.Ct()
