@@ -6,13 +6,13 @@
 // ship inside the game (canatilesSourceCode/assets/data); Days left covers
 // how many remain.
 
-import { h, clear } from '../ui.js?v=202612011244';
-import { longDate, todayEpochDay } from '../dates.js?v=202612011244';
-import { launchEd, OFFSET_WEEKS } from '../launch.js?v=202612011244';
-import { loadStatsDocs, CANATILES_STATS } from '../store.js?v=202612011244';
+import { h, clear } from '../ui.js?v=202612011426';
+import { longDate, todayEpochDay } from '../dates.js?v=202612011426';
+import { launchEd, OFFSET_WEEKS } from '../launch.js?v=202612011426';
+import { loadStatsDocs, CANATILES_STATS } from '../store.js?v=202612011426';
 import {
   TIERS, MAX_SPAN, DEFAULT_SPAN, clampRange, defaultRange, statsDocIds, playsTable,
-} from '../canatiles.js?v=202612011244';
+} from '../canatiles.js?v=202612011426';
 
 const START_ED = launchEd('canatiles');
 const todayIdx = () => todayEpochDay() - START_ED + 1;

@@ -1,11 +1,11 @@
 // Archive tab: find Canuckle accounts idle 9+ months (dry run), then move them
 // to archivedUserData. The rule is in ../archive.js.
 
-import { h, clear, toast, downloadJson } from '../ui.js?v=202612011244';
-import { ARCHIVE_IDLE_DAYS, ARCHIVE_COLLECTION, RESTORE_IN_PRODUCTION, summarizeArchive } from '../archive.js?v=202612011244';
-import { clockProblem } from '../cleanup.js?v=202612011244';
-import { findArchivable, findSeedArchivable, archiveAccounts, serverNow } from '../store.js?v=202612011244';
-import { USE_EMULATOR } from '../config.js?v=202612011244';
+import { h, clear, toast, downloadJson } from '../ui.js?v=202612011426';
+import { ARCHIVE_IDLE_DAYS, ARCHIVE_COLLECTION, RESTORE_IN_PRODUCTION, summarizeArchive } from '../archive.js?v=202612011426';
+import { clockProblem } from '../cleanup.js?v=202612011426';
+import { findArchivable, findSeedArchivable, archiveAccounts, serverNow } from '../store.js?v=202612011426';
+import { USE_EMULATOR } from '../config.js?v=202612011426';
 
 const state = {
   phase: 'idle', // idle | scanning | scanned | archiving | done

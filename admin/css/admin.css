@@ -392,8 +392,9 @@ progress { width: 100%; height: 10px; }
 .pv-duo .pv-poll { --pv-frame: #CDB6EA; }
 .pv-title { display: flex; flex-direction: column; align-items: center; padding: 4px 0 6px; border-bottom: 1px solid var(--border); line-height: 1.15; }
 .pv-title-logo { font-size: 25px; font-weight: 700; }
-.pv-theme { color: var(--pv-accent); font-weight: 700; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.pv-theme-line { font-size: 14px; text-align: center; }
+/* The theme's soft pill: Canuckle red on its tint, for Canuckle+ too (lib/ui/puzzle_theme.dart) */
+.pv-theme { display: inline-block; align-self: center; color: var(--pv-accent); background: var(--pv-tint); border-radius: 999px; padding: 0 10px; font-weight: 700; font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: 1px; }
+.pv-theme-line { display: block; width: fit-content; margin: 0 auto; font-size: 13px; line-height: 18px; }
 .pill.theme { background: color-mix(in srgb, #D52B1E 14%, transparent); }
 .pv-dark .pv-duo .pv-poll { --pv-frame: #4A3670; }
 .pv-stack > * + * { margin-top: 8px; }
