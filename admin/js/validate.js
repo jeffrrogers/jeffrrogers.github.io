@@ -1,8 +1,8 @@
 // Checks before a puzzle is saved, and the flags shown in the tables.
 // Errors block saving; warnings are shown and can be saved past.
 
-import { GAMES } from './dates.js?v=202611301617';
-import { duoFactOf } from './facts.js?v=202611301617';
+import { GAMES } from './dates.js?v=202612011244';
+import { duoFactOf } from './facts.js?v=202612011244';
 
 // How recent a Canuckle puzzle may be and still be reused in Duo
 // (canuckleSourceCode/tool/generate_duo_schedule.dart excludeRecent).
@@ -39,6 +39,13 @@ export function validatePuzzle(p, ctx = {}) {
   if (fact.length !== urls.length) errors.push('Fact text and links are out of step.');
   for (const u of urls) {
     if (u && !FACT_LINK.test(u)) errors.push(`Link is not a web or mailto: address: ${u}`);
+  }
+
+  // The theme (shown as typed): under the logo today, above the board in
+  // the archive (canuckleSourceCode lib/ui/puzzle_theme.dart)
+  const theme = String(p.theme || '').trim();
+  if (theme.length > 32) {
+    warnings.push('Long themes shrink the title on phones today and are cut short above archive boards; about 32 characters fit.');
   }
 
   const uses = (ctx.answerUses?.get(answer) || []).filter((i) => i !== p.index);

@@ -1,18 +1,18 @@
 // Canuckle and Canuckle+ tabs: the puzzle table, the editor (edit or add) and
 // swapping two puzzles.
 
-import { h, clear, modal, toast, issues, availabilityGate } from '../ui.js?v=202611301617';
+import { h, clear, modal, toast, issues, availabilityGate } from '../ui.js?v=202612011244';
 import {
   GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex, missingIndices, parseIndex,
-} from '../dates.js?v=202611301617';
-import { encodeAnswer } from '../codec.js?v=202611301617';
-import { segmentsToText, textToSegments, plainFact, duoFactOf } from '../facts.js?v=202611301617';
-import { validatePuzzle, puzzleFlags } from '../validate.js?v=202611301617';
-import { swapPayload } from '../swap.js?v=202611301617';
-import { savePuzzle, swapPuzzles, buildArchiveSummaries } from '../store.js?v=202611301617';
-import { ctx, loadGame, answerUses, duoUses, wordsFor, maxIndex, availabilityMessages } from '../context.js?v=202611301617';
-import { factCard, previewFrame, pollBlock } from '../preview.js?v=202611301617';
-import { pollEditor } from '../pollEditor.js?v=202611301617';
+} from '../dates.js?v=202612011244';
+import { encodeAnswer } from '../codec.js?v=202612011244';
+import { segmentsToText, textToSegments, plainFact, duoFactOf } from '../facts.js?v=202612011244';
+import { validatePuzzle, puzzleFlags } from '../validate.js?v=202612011244';
+import { swapPayload } from '../swap.js?v=202612011244';
+import { savePuzzle, swapPuzzles, buildArchiveSummaries } from '../store.js?v=202612011244';
+import { ctx, loadGame, answerUses, duoUses, wordsFor, maxIndex, availabilityMessages } from '../context.js?v=202612011244';
+import { factCard, previewFrame, pollBlock, titleBar, themeLabel } from '../preview.js?v=202612011244';
+import { pollEditor } from '../pollEditor.js?v=202612011244';
 
 const PAGE = 150;
 const RUNWAY_WARN_DAYS = 30;
@@ -36,12 +36,14 @@ export function renderPuzzles(root, gameId, rerender) {
     if (st.filter === 'available' && !isAvailable(gameId, p.index)) return false;
     if (st.filter === 'flagged' && !flagsOf(p).length) return false;
     if (st.filter === 'poll' && !p.data.poll) return false;
+    if (st.filter === 'theme' && !p.data.theme) return false;
     if (!q) return true;
     return String(p.index) === q
       || g.label(p.index).toLowerCase() === q
       || p.answer.toLowerCase().includes(q)
       || longDate(p.ed).toLowerCase().includes(q)
-      || plainFact(p.fact).toLowerCase().includes(q);
+      || plainFact(p.fact).toLowerCase().includes(q)
+      || String(p.data.theme || '').toLowerCase().includes(q);
   });
 
   // Puzzles after today's: days for Canuckle, weeks for Canuckle+.
@@ -60,11 +62,11 @@ export function renderPuzzles(root, gameId, rerender) {
     gaps.length > GAPS_SHOWN ? ` and ${gaps.length - GAPS_SHOWN} earlier (use Add at…).` : null) : null;
 
   const search = h('input', {
-    type: 'search', placeholder: 'Search answer, #, date or fact', value: st.q,
+    type: 'search', placeholder: 'Search answer, #, date, fact or theme', value: st.q,
     oninput: (e) => { st.q = e.target.value; st.shown = PAGE; st.refocus = true; rerender(); },
   });
   const filter = h('select', { onchange: (e) => { st.filter = e.target.value; st.shown = PAGE; rerender(); } },
-    [['all', 'All'], ['future', 'Future only'], ['available', 'Available to players'], ['flagged', 'Flagged'], ['poll', 'With a poll']]
+    [['all', 'All'], ['future', 'Future only'], ['available', 'Available to players'], ['flagged', 'Flagged'], ['poll', 'With a poll'], ['theme', 'With a theme']]
       .map(([v, l]) => h('option', { value: v, selected: st.filter === v }, l)));
 
   clear(root,
@@ -101,7 +103,9 @@ export function renderPuzzles(root, gameId, rerender) {
           h('td', { class: 'num' }, g.label(p.index)),
           h('td', { class: 'nowrap' }, longDate(p.ed), p.index === today ? h('span', { class: 'pill' }, 'Today') : null),
           h('td', { class: 'answer' }, p.answer || '—'),
-          h('td', { class: 'fact' }, p.data.poll ? h('span', { class: 'pill' }, 'Poll') : null, plainFact(p.fact)),
+          h('td', { class: 'fact' },
+            p.data.theme ? h('span', { class: 'pill theme', title: 'Theme' }, p.data.theme) : null,
+            p.data.poll ? h('span', { class: 'pill' }, 'Poll') : null, plainFact(p.fact)),
           h('td', { class: 'num' }, plays || ''),
           h('td', {}, flags.map((f) => h('span', { class: 'flag' }, f))));
         })))),
@@ -125,13 +129,15 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
   const target = index == null ? nextIndex(gameId, maxIndex(gameId)) : index;
   const existing = ctx.puzzles[gameId].get(target);
   const original = existing
-    ? { answer: existing.answer, fact: existing.fact, factUrls: existing.factUrls }
-    : { answer: '', fact: [], factUrls: [] };
+    ? { answer: existing.answer, fact: existing.fact, factUrls: existing.factUrls, theme: String(existing.data.theme || '') }
+    : { answer: '', fact: [], factUrls: [], theme: '' };
   const originalText = segmentsToText(original.fact, original.factUrls);
 
   const saved = await modal(`${isNew ? 'Add' : 'Edit'} ${g.name} ${g.label(target)} · ${longDate(g.edForIndex(target))}`, (close) => {
     const answer = h('input', { class: 'answer-input', value: original.answer, maxLength: 7, autocomplete: 'off', spellcheck: false });
     const factText = h('textarea', { rows: 5, value: originalText, spellcheck: true });
+    // Shown exactly as typed: "Theme: Christmas", or "Noteworthy Names Week"
+    const themeInput = h('input', { value: original.theme, maxLength: 60, placeholder: 'e.g. Theme: Christmas', spellcheck: true });
     const problems = h('div');
     const gateSlot = h('div');
     const save = h('button', { class: 'btn primary' }, isNew ? 'Add puzzle' : 'Save');
@@ -139,7 +145,7 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
     const current = () => {
       const text = factText.value;
       const segs = text === originalText ? { fact: original.fact, factUrls: original.factUrls } : textToSegments(text);
-      return { answer: answer.value.trim().toUpperCase(), ...segs };
+      return { answer: answer.value.trim().toUpperCase(), theme: themeInput.value.trim(), ...segs };
     };
 
     // ---- Fun fact poll (pollEditor.js) ----
@@ -147,7 +153,14 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
 
     const pv = previewFrame(() => {
       const c = current();
-      return factCard({ kind: gameId, answer: c.answer, fact: c.fact, factUrls: c.factUrls, footer: pollBlock(pe.current()) });
+      const card = factCard({ kind: gameId, answer: c.answer, fact: c.fact, factUrls: c.factUrls, footer: pollBlock(pe.current()) });
+      if (!c.theme) return card;
+      return h('div', { class: 'pv-stack' },
+        h('div', { class: 'pv-caption' }, 'Today: under the logo'),
+        titleBar(gameId, c.theme),
+        h('div', { class: 'pv-caption' }, 'Archive: above the board · after the game: above the fact'),
+        themeLabel(c.theme),
+        card);
     });
     const gate = availabilityGate(availabilityMessages(gameId, [target]), () => update());
     if (gate.el) gateSlot.append(gate.el);
@@ -168,6 +181,7 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
     }
     answer.addEventListener('input', update);
     factText.addEventListener('input', update);
+    themeInput.addEventListener('input', update);
 
     save.addEventListener('click', async () => {
       const c = current();
@@ -176,6 +190,8 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
         fact: c.fact,
         factUrls: c.factUrls,
         poll: pe.toSave(),
+        // undefined drops a cleared theme from the doc (store.js clean)
+        theme: c.theme || undefined,
       };
       if (!isNew && c.answer === original.answer) delete changes.answer; // keep the stored encoding
       if (isNew) changes.distribution = Object.fromEntries(g.distKeys.map((k) => [k, 0]));
@@ -198,6 +214,9 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
     return h('div', { class: 'editor' },
       h('div', { class: 'editor-form' },
         h('label', { class: 'field' }, h('span', {}, `Answer (${g.answerLengths.join(' or ')} letters)`), answer),
+        h('label', { class: 'field' }, h('span', {}, 'Theme (optional)'), themeInput),
+        h('p', { class: 'muted small' },
+          'Shown exactly as typed: write "Theme: Christmas" for that, or just "Noteworthy Names Week". Today it sits under the logo; in the archive, above the board.'),
         h('label', { class: 'field' }, h('span', {}, 'Fun fact'), factText),
         h('p', { class: 'muted small' },
           'Write links as [link text](https://…). Spaces count: they show exactly as typed. Type \\[ or \\] for a literal bracket.'),

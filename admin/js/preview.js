@@ -7,7 +7,7 @@
 //   colours         lib/colors.dart, styles lib/ui/text_styles.dart
 // Sizes and colours live in css/admin.css under .pv.
 
-import { h, safeHref } from './ui.js?v=202611301617';
+import { h, safeHref } from './ui.js?v=202612011244';
 
 const LEAF = 'M50 5L57 19L64 15L61 38L72 27L75 34L86 32L82 45L90 49L70 64L73 73L53 70L53 92L47 92L47 70L27 73L30 64L10 49L18 45L14 32L25 34L28 27L39 38L36 15L43 19Z';
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -99,6 +99,21 @@ export function pollBlock(poll) {
     h('div', { class: 'pv-poll-foot' },
       h('span', {}, 'Vote to see how everyone answered'),
       h('span', { class: 'pv-poll-submit' }, 'Submit')));
+}
+
+/**
+ * Today's title bar with a theme under the logo (lib/ui/puzzle_theme.dart
+ * TodayTitle). [gameId] 'canuckle' or 'plus'.
+ */
+export function titleBar(gameId, theme) {
+  return h('div', { class: 'pv-title' },
+    h('div', { class: 'pv-title-logo' }, gameId === 'plus' ? 'CANUCKLE+' : 'CANUCKLE'),
+    h('div', { class: 'pv-theme' }, theme));
+}
+
+/** The theme as plain red text, above an archive board or the fun fact. */
+export function themeLabel(theme) {
+  return h('div', { class: 'pv-theme pv-theme-line' }, theme);
 }
 
 /** Duo's mini switch between the two answers. */
