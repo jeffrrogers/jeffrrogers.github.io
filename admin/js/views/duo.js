@@ -1,17 +1,18 @@
 // Canuckle Duo tab: the day table, the day editor (two Canuckle puzzles, an
-// optional "Linked by" / "Theme" badge and optional Duo versions of their fun
-// facts) and importing a schedule JSON
+// optional "Linked by" / "Theme" badge, optional Duo versions of their fun
+// facts and an optional poll for the day) and importing a schedule JSON
 // (canuckleSourceCode/tool/duo_schedule_year1.json).
 
-import { h, clear, modal, toast, issues, availabilityGate, sortHead } from '../ui.js?v=202611252312';
-import { nextSort, sortRows } from '../sort.js?v=202611252312';
-import { segmentsToText, textToSegments, sameFact, duoFactOf, duoFactsToSave } from '../facts.js?v=202611252312';
-import { GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex } from '../dates.js?v=202611252312';
-import { validateDuo } from '../validate.js?v=202611252312';
-import { savePuzzle, importDuo, applyDuoSwap, zeroDuoCounts } from '../store.js?v=202611252312';
-import { planDuoSwap, duoDocFor, plannedUses, withEditorFields, duoPlays, daysWithPlays } from '../duoSwap.js?v=202611252312';
-import { ctx, loadGame, duoUses, maxIndex, availabilityMessages } from '../context.js?v=202611252312';
-import { factCard, badgeChip, miniSwitch, previewFrame } from '../preview.js?v=202611252312';
+import { h, clear, modal, toast, issues, availabilityGate, sortHead } from '../ui.js?v=202611301617';
+import { nextSort, sortRows } from '../sort.js?v=202611301617';
+import { segmentsToText, textToSegments, sameFact, duoFactOf, duoFactsToSave } from '../facts.js?v=202611301617';
+import { GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex } from '../dates.js?v=202611301617';
+import { validateDuo } from '../validate.js?v=202611301617';
+import { savePuzzle, importDuo, applyDuoSwap, zeroDuoCounts } from '../store.js?v=202611301617';
+import { planDuoSwap, duoDocFor, plannedUses, withEditorFields, duoPlays, daysWithPlays } from '../duoSwap.js?v=202611301617';
+import { ctx, loadGame, duoUses, maxIndex, availabilityMessages } from '../context.js?v=202611301617';
+import { factCard, badgeChip, miniSwitch, previewFrame, pollBlock } from '../preview.js?v=202611301617';
+import { pollEditor } from '../pollEditor.js?v=202611301617';
 
 const PAGE = 150;
 // sort: a clicked column ({key, dir}, sort.js), or null for newest first
@@ -53,6 +54,7 @@ export function renderDuo(root, rerender) {
     }
     if (st.filter === 'nobadge' && d.badge) return false;
     if (st.filter === 'duofact' && !ownFacts(d).length) return false;
+    if (st.filter === 'poll' && !d.data?.poll) return false;
     if (!q) return true;
     return String(d.index) === q
       || g.label(d.index).toLowerCase() === q
@@ -92,7 +94,7 @@ export function renderDuo(root, rerender) {
     h('div', { class: 'toolbar' },
       search,
       h('select', { onchange: (e) => { st.filter = e.target.value; st.shown = PAGE; rerender(); } },
-        [['all', 'All'], ['future', 'Future only'], ['available', 'Available to players'], ['flagged', 'Flagged'], ['nobadge', 'No badge'], ['duofact', 'Has a Duo fact']]
+        [['all', 'All'], ['future', 'Future only'], ['available', 'Available to players'], ['flagged', 'Flagged'], ['nobadge', 'No badge'], ['duofact', 'Has a Duo fact'], ['poll', 'With a poll']]
           .map(([v, l]) => h('option', { value: v, selected: st.filter === v }, l))),
       h('span', { class: 'spacer' }),
       h('button', { class: 'btn', onclick: () => openZeroCounts(rerender) }, 'Zero play counts…'),
@@ -121,6 +123,7 @@ export function renderDuo(root, rerender) {
           h('td', {}, d.badge ? `${d.badge.type === 'linked' ? 'Linked by' : 'Theme'}: ${d.badge.label}` : ''),
           h('td', { class: 'num' }, plays(d) || ''),
           h('td', {},
+            d.data?.poll ? h('span', { class: 'pill' }, 'Poll') : null,
             own.length ? h('span', { class: 'pill', title: own.map((i) => `${answerOf(i) || '?'} (#${i})`).join(', ') }, own.length > 1 ? '2 Duo facts' : 'Duo fact') : null,
             r.errors.map((e) => h('span', { class: 'flag err' }, e)), r.warnings.length ? h('span', { class: 'flag' }, `${r.warnings.length} warning${r.warnings.length > 1 ? 's' : ''}`) : null));
         })))),
@@ -213,6 +216,8 @@ export async function openDuoEditor(index, rerender) {
       return box;
     });
     const edited = () => factBoxes.map((box) => textToSegments(box.area.value));
+    // The day's poll (pollEditor.js): one per day, kept by the Duo index
+    const pe = pollEditor('duo', target, existing?.data, () => update());
     // Reloads a box whose word was changed, and says whether it differs
     function syncFacts() {
       for (const box of factBoxes) {
@@ -255,6 +260,7 @@ export async function openDuoEditor(index, rerender) {
         factCard({
           kind: 'duo', ...facts[sel],
           trailing: miniSwitch(answers.map((x) => x || '?'), sel, (i) => { shown = i; pv.refresh(); }),
+          footer: pollBlock(pe.current()),
         }));
     });
 
@@ -275,9 +281,13 @@ export async function openDuoEditor(index, rerender) {
       clear(swapBox, others.length ? [
         h('p', { class: 'small' }, h('b', {}, 'Saving also changes:'), ' each word taken off moves to the day its replacement came from, so none is lost or used twice.'),
         swapTable(others)] : null);
-      const all = { errors: [...(plan?.errors || []), ...r.errors], warnings: [...(plan?.warnings || []), ...r.warnings] };
+      const pc = pe.check();
+      const all = {
+        errors: [...(plan?.errors || []), ...r.errors, ...pc.errors],
+        warnings: [...(plan?.warnings || []), ...r.warnings, ...pc.warnings],
+      };
       clear(problems, issues({ errors: [...new Set(all.errors)], warnings: [...new Set(all.warnings)] }));
-      save.disabled = all.errors.length > 0 || !gate.ok();
+      save.disabled = all.errors.length > 0 || !gate.ok() || pe.loading();
       pv.refresh();
     }
     gate = availabilityGate(availabilityMessages('duo', [target]), () => update());
@@ -289,11 +299,12 @@ export async function openDuoEditor(index, rerender) {
       changes.badge = bd && bd.label ? bd : null;
       // Undefined when no word has a Duo version, which drops the field
       changes.facts = factsToSave();
+      changes.poll = pe.toSave();
       if (isNew) changes.distribution = Object.fromEntries(g.distKeys.map((k) => [k, 0]));
       save.disabled = true;
       try {
         if (plan) {
-          const swap = withEditorFields(plan.changes, target, changes.badge, changes.facts);
+          const swap = withEditorFields(plan.changes, target, changes.badge, changes.facts, changes.poll);
           await applyDuoSwap(swap, duoDocFor, `Duo ${g.label(target)}: ${wordsOf(existing)} → ${wordsOf(swap.find((c) => c.index === target)?.after)}`);
           close(swap.length);
           return;
@@ -315,6 +326,7 @@ export async function openDuoEditor(index, rerender) {
         h('p', { class: 'muted small' },
           'Each word shows its Canuckle fun fact. Edit one to give this day its own version, e.g. when the fact mentions the day it first ran. Links are written [link text](https://…).'),
         factBoxes.map((box) => box.el),
+        h('div', { class: 'field' }, h('span', {}, 'Poll'), pe.el),
         swapBox,
         problems,
         gateSlot,

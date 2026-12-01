@@ -6,13 +6,13 @@
 //  - old: games / plusGames / duoGames, a JSON string per game
 //    ({answer, startTimestamp, isFromArchive, userGuesses, results, index,
 //    pollPicks?}; Duo {answers, index, startTimestamp, isFromArchive,
-//    userGuesses});
+//    userGuesses, pollPicks?});
 //  - packed (formatVersion 2): packedGames / packedPlusGames /
 //    packedDuoGames, a short string per game:
 //      Canuckle / Canuckle+  index[a]:time:ANSWER:GUESS,GUESS,…[:picks]
-//      Duo                   index[a]:time:ANSWER,ANSWER:GUESS,GUESS,…
+//      Duo                   index[a]:time:ANSWER,ANSWER:GUESS,GUESS,…[:picks]
 //    `a` marks an archive play, time is startTimestamp in base 36, picks
-//    the poll picks run together. Words are kept exactly as stored.
+//    the poll picks run together (on Duo since 2026-11-30: its day's poll). Words are kept exactly as stored.
 //    results are left out: they're standard Wordle scoring of each guess
 //    (score below), which every stored result matched.
 //
@@ -59,7 +59,12 @@ const sameKeys = (o, allowed) => Object.keys(o).every((k) => allowed.includes(k)
 const head = (g) => `${g.index}${g.isFromArchive === true ? 'a' : ''}:${g.startTimestamp.toString(36)}`;
 
 const GAME_KEYS = ['answer', 'startTimestamp', 'isFromArchive', 'userGuesses', 'results', 'index', 'pollPicks'];
-const DUO_KEYS = ['answers', 'index', 'startTimestamp', 'isFromArchive', 'userGuesses'];
+const DUO_KEYS = ['answers', 'index', 'startTimestamp', 'isFromArchive', 'userGuesses', 'pollPicks'];
+/** Poll picks that pack: single letters. */
+const picksOk = (picks) => Array.isArray(picks) && picks.every((p) => typeof p === 'string' && /^[a-z]$/.test(p));
+const picksTail = (picks) => (picks.length ? ':' + picks.join('') : '');
+/** The 5th part of a packed entry as picks, or null when it isn't one. */
+const readPicks = (part) => (part === undefined ? [] : /^[a-z]+$/.test(part) ? [...part] : null);
 
 /** A Canuckle / Canuckle+ game (the parsed JSON) packed, or null when it can't be exactly. */
 export function packGame(g) {
@@ -72,8 +77,8 @@ export function packGame(g) {
   if (!Array.isArray(results) || results.length !== guesses.length) return null;
   if (!results.every((r, i) => r === score(guesses[i], g.answer))) return null;
   const picks = g.pollPicks ?? [];
-  if (!Array.isArray(picks) || !picks.every((p) => typeof p === 'string' && /^[a-z]$/.test(p))) return null;
-  return `${head(g)}:${g.answer}:${guesses.join(',')}${picks.length ? ':' + picks.join('') : ''}`;
+  if (!picksOk(picks)) return null;
+  return `${head(g)}:${g.answer}:${guesses.join(',')}${picksTail(picks)}`;
 }
 
 /** A Duo game (the parsed JSON) packed, or null when it can't be exactly. */
@@ -83,7 +88,9 @@ export function packDuo(g) {
   if (g.isFromArchive !== undefined && typeof g.isFromArchive !== 'boolean') return null;
   if (!Array.isArray(g.answers) || g.answers.length !== 2 || !g.answers.every((a) => word(a) && a !== '')) return null;
   if (!Array.isArray(g.userGuesses) || !g.userGuesses.every((x) => word(x) && x !== '')) return null;
-  return `${head(g)}:${g.answers.join(',')}:${g.userGuesses.join(',')}`;
+  const picks = g.pollPicks ?? [];
+  if (!picksOk(picks)) return null;
+  return `${head(g)}:${g.answers.join(',')}:${g.userGuesses.join(',')}${picksTail(picks)}`;
 }
 
 /** The fields before the words: [index, isFromArchive, startTimestamp], or null. */
@@ -104,10 +111,9 @@ export function unpackGame(s) {
   const answer = parts[2];
   const userGuesses = parts[3] === '' ? [] : parts[3].split(',');
   const g = { answer, startTimestamp, isFromArchive, userGuesses, results: userGuesses.map((x) => score(x, answer)), index };
-  if (parts.length === 5) {
-    if (!/^[a-z]+$/.test(parts[4])) return null;
-    g.pollPicks = [...parts[4]];
-  }
+  const picks = readPicks(parts[4]);
+  if (!picks) return null;
+  if (picks.length) g.pollPicks = picks;
   return g;
 }
 
@@ -115,13 +121,17 @@ export function unpackGame(s) {
 export function unpackDuo(s) {
   if (typeof s !== 'string') return null;
   const parts = s.split(':');
-  if (parts.length !== 4) return null;
+  if (parts.length !== 4 && parts.length !== 5) return null;
   const h = readHead(parts);
   if (!h) return null;
   const answers = parts[2].split(',');
   if (answers.length !== 2) return null;
+  const picks = readPicks(parts[4]);
+  if (!picks) return null;
   const [index, isFromArchive, startTimestamp] = h;
-  return { answers, index, startTimestamp, isFromArchive, userGuesses: parts[3] === '' ? [] : parts[3].split(',') };
+  const g = { answers, index, startTimestamp, isFromArchive, userGuesses: parts[3] === '' ? [] : parts[3].split(',') };
+  if (picks.length) g.pollPicks = picks;
+  return g;
 }
 
 const isDuoField = (field) => field === 'duoGames';

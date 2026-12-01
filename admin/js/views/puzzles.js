@@ -1,20 +1,18 @@
 // Canuckle and Canuckle+ tabs: the puzzle table, the editor (edit or add) and
 // swapping two puzzles.
 
-import { h, clear, modal, toast, issues, availabilityGate } from '../ui.js?v=202611252312';
+import { h, clear, modal, toast, issues, availabilityGate } from '../ui.js?v=202611301617';
 import {
   GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex, missingIndices, parseIndex,
-} from '../dates.js?v=202611252312';
-import { encodeAnswer } from '../codec.js?v=202611252312';
-import { segmentsToText, textToSegments, plainFact, duoFactOf } from '../facts.js?v=202611252312';
-import { validatePuzzle, puzzleFlags } from '../validate.js?v=202611252312';
-import { swapPayload } from '../swap.js?v=202611252312';
-import { savePuzzle, swapPuzzles, loadPollVotes, buildArchiveSummaries } from '../store.js?v=202611252312';
-import { ctx, loadGame, answerUses, duoUses, wordsFor, maxIndex, availabilityMessages } from '../context.js?v=202611252312';
-import { factCard, previewFrame, pollBlock } from '../preview.js?v=202611252312';
-import {
-  pollOf, votesOf, resultsLine, pollToSave, validatePoll, POLL_KEYS, MIN_ANSWERS, MAX_ANSWERS,
-} from '../polls.js?v=202611252312';
+} from '../dates.js?v=202611301617';
+import { encodeAnswer } from '../codec.js?v=202611301617';
+import { segmentsToText, textToSegments, plainFact, duoFactOf } from '../facts.js?v=202611301617';
+import { validatePuzzle, puzzleFlags } from '../validate.js?v=202611301617';
+import { swapPayload } from '../swap.js?v=202611301617';
+import { savePuzzle, swapPuzzles, buildArchiveSummaries } from '../store.js?v=202611301617';
+import { ctx, loadGame, answerUses, duoUses, wordsFor, maxIndex, availabilityMessages } from '../context.js?v=202611301617';
+import { factCard, previewFrame, pollBlock } from '../preview.js?v=202611301617';
+import { pollEditor } from '../pollEditor.js?v=202611301617';
 
 const PAGE = 150;
 const RUNWAY_WARN_DAYS = 30;
@@ -144,104 +142,12 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
       return { answer: answer.value.trim().toUpperCase(), ...segs };
     };
 
-    // ---- Fun fact poll ----
-    // Votes decide what may change: until they've been checked, and once
-    // anyone has voted, only the wording can be edited.
-    const originalPoll = pollOf(existing?.data);
-    let poll = originalPoll ? structuredClone(originalPoll) : null;
-    let votes = null;
-    let votesState = originalPoll ? 'loading' : 'none';
-    const pollSlot = h('div');
-    const locked = () => votesState === 'loading' || votesState === 'error' || (votes?.voters || 0) > 0;
-    const lockVoters = () => (locked() ? Math.max(1, votes?.voters || 0) : 0);
-    if (originalPoll) {
-      loadPollVotes(gameId, target)
-        .then((d) => { votes = votesOf(d); votesState = 'ok'; })
-        .catch(() => { votesState = 'error'; })
-        .finally(() => { renderPoll(); update(); });
-    }
-
-    function renderPoll() {
-      if (!poll) {
-        clear(pollSlot, h('div', { class: 'poll-editor' },
-          h('p', { class: 'muted small' }, 'A poll shows under the fun fact once a player finishes the puzzle.'),
-          h('button', {
-            class: 'btn',
-            onclick: () => {
-              poll = { question: '', multi: false, maxPicks: null, options: ['', ''] };
-              renderPoll();
-              update();
-            },
-          }, 'Add a poll')));
-        return;
-      }
-      const isLocked = locked();
-      const restructure = (fn) => () => { fn(); renderPoll(); update(); };
-      const question = h('input', {
-        type: 'text', value: poll.question, maxLength: 200, placeholder: 'Question',
-        oninput: (e) => { poll.question = e.target.value; update(); },
-      });
-      const type = h('select', {
-        disabled: isLocked,
-        onchange: restructure(() => {
-          poll.multi = type.value === 'multi';
-          if (!poll.multi) poll.maxPicks = null;
-        }),
-      }, [['single', 'Single choice'], ['multi', 'Multi-select']]
-        .map(([v, l]) => h('option', { value: v, selected: (poll.multi ? 'multi' : 'single') === v }, l)));
-      const n = poll.options.length;
-      const maxPicks = poll.multi ? h('select', {
-        disabled: isLocked,
-        onchange: restructure(() => { poll.maxPicks = maxPicks.value === 'any' ? null : Number(maxPicks.value); }),
-      }, [['any', 'Any number'], ...Array.from({ length: Math.max(0, n - 1) }, (_, i) => [String(i + 1), `Up to ${i + 1}`])]
-        .map(([v, l]) => h('option', { value: v, selected: String(poll.maxPicks ?? 'any') === v }, l))) : null;
-
-      const move = (i, d) => restructure(() => {
-        const [o] = poll.options.splice(i, 1);
-        poll.options.splice(i + d, 0, o);
-      });
-      const answers = poll.options.map((text, i) => h('div', { class: 'poll-row' },
-        h('span', { class: 'muted small' }, POLL_KEYS[i].toUpperCase()),
-        h('input', {
-          type: 'text', value: text, maxLength: 80, placeholder: `Answer ${i + 1}`,
-          oninput: (e) => { poll.options[i] = e.target.value; update(); },
-        }),
-        isLocked ? null : [
-          h('button', { class: 'btn small ghost', title: 'Move up', disabled: i === 0, onclick: move(i, -1) }, '↑'),
-          h('button', { class: 'btn small ghost', title: 'Move down', disabled: i === n - 1, onclick: move(i, 1) }, '↓'),
-          h('button', {
-            class: 'btn small ghost', title: 'Remove this answer', disabled: n <= MIN_ANSWERS,
-            onclick: restructure(() => {
-              poll.options.splice(i, 1);
-              if (poll.maxPicks != null && poll.maxPicks >= poll.options.length) poll.maxPicks = null;
-            }),
-          }, '✕'),
-        ]));
-
-      const status = votesState === 'loading' ? 'Checking for votes…'
-        : votesState === 'error' ? "Couldn't check for votes, so only the wording can be edited. Reopen to try again."
-          : votes?.voters ? [
-            `${votes.voters} ${votes.voters === 1 ? 'player has' : 'players have'} voted, so only the wording can change now. `,
-            h('br'), `Results: ${resultsLine(originalPoll, votes)}`]
-            : originalPoll ? 'No votes yet.' : null;
-
-      clear(pollSlot, h('div', { class: 'poll-editor' },
-        h('label', { class: 'field' }, h('span', {}, 'Poll question'), question),
-        h('div', { class: 'poll-type' },
-          h('label', {}, 'Type ', type),
-          maxPicks ? h('label', {}, 'Players pick ', maxPicks) : null),
-        answers,
-        h('div', { class: 'actions' },
-          !isLocked && n < MAX_ANSWERS
-            ? h('button', { class: 'btn small', onclick: restructure(() => poll.options.push('')) }, 'Add answer') : null,
-          !isLocked
-            ? h('button', { class: 'btn small ghost', onclick: restructure(() => { poll = null; }) }, 'Remove poll') : null),
-        status ? h('p', { class: 'muted small' }, status) : null));
-    }
+    // ---- Fun fact poll (pollEditor.js) ----
+    const pe = pollEditor(gameId, target, existing?.data, () => update());
 
     const pv = previewFrame(() => {
       const c = current();
-      return factCard({ kind: gameId, answer: c.answer, fact: c.fact, factUrls: c.factUrls, footer: pollBlock(poll) });
+      return factCard({ kind: gameId, answer: c.answer, fact: c.fact, factUrls: c.factUrls, footer: pollBlock(pe.current()) });
     });
     const gate = availabilityGate(availabilityMessages(gameId, [target]), () => update());
     if (gate.el) gateSlot.append(gate.el);
@@ -251,13 +157,13 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
       const c = current();
       const puzzle = validatePuzzle({ gameId, index: target, docId: String(target), ...c },
         { words: wordsFor(gameId), answerUses: answerUses(gameId) });
-      const pollCheck = validatePoll(poll, { original: originalPoll, voters: lockVoters() });
+      const pollCheck = pe.check();
       result = {
         errors: [...puzzle.errors, ...pollCheck.errors],
         warnings: [...puzzle.warnings, ...pollCheck.warnings],
       };
       clear(problems, issues(result));
-      save.disabled = result.errors.length > 0 || !gate.ok() || votesState === 'loading';
+      save.disabled = result.errors.length > 0 || !gate.ok() || pe.loading();
       pv.refresh();
     }
     answer.addEventListener('input', update);
@@ -269,8 +175,7 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
         answer: encodeAnswer(c.answer, { upper: ctx.upper[gameId] }),
         fact: c.fact,
         factUrls: c.factUrls,
-        // undefined drops a removed poll from the doc (store.js clean)
-        poll: pollToSave(poll) ?? undefined,
+        poll: pe.toSave(),
       };
       if (!isNew && c.answer === original.answer) delete changes.answer; // keep the stored encoding
       if (isNew) changes.distribution = Object.fromEntries(g.distKeys.map((k) => [k, 0]));
@@ -284,7 +189,6 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
       }
     });
 
-    renderPoll();
     update();
     const dist = existing?.data.distribution;
     // Duo days showing their own version of this fact won't pick up edits here
@@ -301,7 +205,7 @@ export async function openEditor(gameId, index, rerender, { add = index == null 
           `Duo ${duoOwn.map(GAMES.duo.label).join(', ')} ${duoOwn.length > 1 ? 'have their' : 'has its'} own version of this fact; editing it here won't change ${duoOwn.length > 1 ? 'those' : 'that'}.`) : null,
         dist ? h('p', { class: 'muted small' }, 'Results so far: ',
           g.distKeys.map((k) => `${k} ${dist[k] ?? 0}`).join(' · ')) : null,
-        h('div', { class: 'field' }, h('span', {}, 'Poll'), pollSlot),
+        h('div', { class: 'field' }, h('span', {}, 'Poll'), pe.el),
         problems,
         gateSlot,
         h('div', { class: 'actions' }, h('button', { class: 'btn', onclick: () => close(false) }, 'Cancel'), save)),

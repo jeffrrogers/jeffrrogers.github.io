@@ -1,8 +1,10 @@
-// Fun fact polls for Canuckle and Canuckle+ (canuckleSourceCode/lib/polls.dart).
-// A poll lives on the puzzle doc:
+// Fun fact polls for Canuckle, Canuckle+ and Canuckle Duo
+// (canuckleSourceCode/lib/polls.dart). A poll lives on the puzzle doc, or for
+// Duo on the day's doc (one per day, not per word):
 //   poll: {question, type: 'single' | 'multi', maxPicks?, options: [text, ...]}
 // Answers are keyed by position, a-f, in the votes doc
-// canucklePollVotes/{index} (canucklePlusPollVotes for Plus): {n, c: {a, b, ...}}.
+// canucklePollVotes/{index} (canucklePlusPollVotes for Plus,
+// canuckleDuoPollVotes/{Duo index} for Duo): {n, c: {a, b, ...}}.
 // Once anyone has voted, the answer list, type and pick limit are locked so a
 // key always means the same answer; the wording can still be fixed.
 
@@ -12,7 +14,7 @@ export const MAX_ANSWERS = POLL_KEYS.length;
 const LONG_QUESTION = 120;
 const LONG_ANSWER = 48;
 
-export const VOTES_COLLECTION = { canuckle: 'canucklePollVotes', plus: 'canucklePlusPollVotes' };
+export const VOTES_COLLECTION = { canuckle: 'canucklePollVotes', plus: 'canucklePlusPollVotes', duo: 'canuckleDuoPollVotes' };
 
 /** The stored poll in the editor's shape, or null when the puzzle has none. */
 export function pollOf(data) {

@@ -14,8 +14,8 @@
 // A word's Duo version of its fact (facts[<index>]) moves with it. Badges
 // stay on their day but are flagged, since they were written for the pair.
 
-import { GAMES, isSwapLocked } from './dates.js?v=202611252312';
-import { validateDuo, DUO_RECENT_GAP } from './validate.js?v=202611252312';
+import { GAMES, isSwapLocked } from './dates.js?v=202611301617';
+import { validateDuo, DUO_RECENT_GAP } from './validate.js?v=202611301617';
 
 const g = GAMES.duo;
 
@@ -192,9 +192,9 @@ export function plannedUses(duo, changes) {
  * holds ([facts] undefined when no word has its own Duo fact). The words stay
  * the plan's.
  */
-export function withEditorFields(changes, day, badge, facts) {
+export function withEditorFields(changes, day, badge, facts, poll) {
   return changes.map((c) => (c.index === day
-    ? { ...c, after: { ...c.after, badge: badge || null, facts: { ...(facts || {}) } } }
+    ? { ...c, after: { ...c.after, badge: badge || null, facts: { ...(facts || {}) }, poll: poll || null } }
     : c));
 }
 
@@ -208,6 +208,10 @@ export function duoDocFor(change, stored) {
   const doc = { ...(stored || {}), index: after.index, puzzles: after.puzzles };
   if (after.badge) doc.badge = after.badge; else delete doc.badge;
   if (Object.keys(after.facts).length) doc.facts = after.facts; else delete doc.facts;
+  // Only the edited day says what its poll is; the others keep theirs
+  if ('poll' in after) {
+    if (after.poll) doc.poll = after.poll; else delete doc.poll;
+  }
   if (!stored) doc.distribution = Object.fromEntries(g.distKeys.map((k) => [k, 1]));
   return doc;
 }
