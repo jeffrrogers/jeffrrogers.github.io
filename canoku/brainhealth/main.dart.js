@@ -109818,7 +109818,7 @@ r($,"bjs","aKa",()=>{A.b6n()
 return B.NQ})
 s($,"biH","aZs",()=>new A.ajx())
 s($,"bk1","b_l",()=>{var q="brainhealth"
-return new A.aoT(q,"Brain Health","Canoku - Brain Health Edition","flutter.brainhealth.","brainokuUserData",q,"Version 3.0.0","canucklegame.ca/canoku/brainhealth","\ud83e\udde0",$.aOP(),A.bdR(),new A.O3($.aE()),B.K2,B.GG,"assets/canoku_by_canuckle.svg",new A.aIt(),null,!1,!1,!1,!0,!0,!1,new A.aIu(),!1,!0,new A.aoY("About Brain Health","Defy Dementia and the nine emojis",new A.aIv(),new A.aIw()))})
+return new A.aoT(q,"Brain Health","Canoku - Brain Health Edition","flutter.brainhealth.","brainokuUserData",q,"Version 3.0.1","canucklegame.ca/canoku/brainhealth","\ud83e\udde0",$.aOP(),A.bdR(),new A.O3($.aE()),B.K2,B.GG,"assets/canoku_by_canuckle.svg",new A.aIt(),null,!1,!1,!1,!0,!0,!1,new A.aIu(),!1,!0,new A.aoY("About Brain Health","Defy Dementia and the nine emojis",new A.aIv(),new A.aIw()))})
 s($,"bf2","aXt",()=>A.fm("http://defydementia.org",0,null))
 s($,"bf4","aXv",()=>A.fm("http://www.defydementia.ca",0,null))
 s($,"bf3","aXu",()=>A.fm("https://baycrestfoundation.crowdchange.ca/53279",0,null))

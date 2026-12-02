@@ -8064,7 +8064,7 @@ if(p)return
 try{s=A.n(t.N,t.K)
 r=b
 if(r!=null)J.aL5(s,r)
-J.lW(s,"version","Version 1.1.0")
+J.lW(s,"version","Version 1.1.1")
 q=s
 q.bj("game",new A.aFD())
 if(m!=null)m.$2(a,q)
@@ -8845,7 +8845,7 @@ m=n.hB()
 l=m==null?null:m.h(0,"version")
 if(typeof l!="string"||l.length===0){q=!0
 s=1
-break}q=l==="Version 1.1.0"
+break}q=l==="Version 1.1.1"
 s=1
 break
 p=2
@@ -9031,7 +9031,7 @@ case 1:return A.t(p.at(-1),r)}})
 return A.v($async$nL,r)},
 b68(){var s=v.G
 if(s.window.sessionStorage.getItem("cgmReloadedForVersion")!=null){$.bz().bA("version still stale after a reload; not looping")
-return}s.window.sessionStorage.setItem("cgmReloadedForVersion","Version 1.1.0")
+return}s.window.sessionStorage.setItem("cgmReloadedForVersion","Version 1.1.1")
 A.a3Y(!1)
 s.window.location.reload()},
 aFJ:function aFJ(a,b){this.a=a
@@ -51754,7 +51754,7 @@ $0(){return A.v0("/arena/")},
 $S:0}
 A.XM.prototype={
 J(a){var s=null,r="ClearSans",q=a.S(t.q).f.a,p=this.c,o=p.cx,n=A.a6(s,s,o,s,s,s,s,s,r,s,s,13,s,s,s,s,1.3,!0,s,s,s,s,s,s,s,s),m=q?"cira-darkmode":"cira-logo",l=t.p
-return A.b8(A.a([new A.xb("Privacy Policy",this.d,new A.Uz(p.dy,s),20,15,s),B.cf,B.Cb,B.ar,A.eJ(A.b8(A.a([A.Y("POWERED BY",s,s,s,s,A.a6(s,s,o,s,s,s,s,s,r,s,s,11,s,s,B.r,s,1,!0,s,0.9,s,s,s,s,s,s),s,s),B.aX,A.lu("assets/icons/"+m+".svg",30,new A.au2(),s)],l),B.q,B.l,B.o),s,new A.au3(),B.iq,"Powered by CIRA",!1,s),B.ar,A.Y("Canagrams "+B.c.hL("Version 1.1.0","Version","version"),s,s,s,s,n,B.S,s),B.bq,A.Y("\xa9 2026 Canuckle Games",s,s,s,s,n,B.S,s)],l),B.q,B.l,B.o)}}
+return A.b8(A.a([new A.xb("Privacy Policy",this.d,new A.Uz(p.dy,s),20,15,s),B.cf,B.Cb,B.ar,A.eJ(A.b8(A.a([A.Y("POWERED BY",s,s,s,s,A.a6(s,s,o,s,s,s,s,s,r,s,s,11,s,s,B.r,s,1,!0,s,0.9,s,s,s,s,s,s),s,s),B.aX,A.lu("assets/icons/"+m+".svg",30,new A.au2(),s)],l),B.q,B.l,B.o),s,new A.au3(),B.iq,"Powered by CIRA",!1,s),B.ar,A.Y("Canagrams "+B.c.hL("Version 1.1.1","Version","version"),s,s,s,s,n,B.S,s),B.bq,A.Y("\xa9 2026 Canuckle Games",s,s,s,s,n,B.S,s)],l),B.q,B.l,B.o)}}
 A.au3.prototype={
 $0(){return A.lQ("https://www.cira.ca?utm_source=Website&utm_medium=Banner&utm_campaign=Canuckle")},
 $S:0}

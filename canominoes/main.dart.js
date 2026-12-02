@@ -8038,7 +8038,7 @@ if(q)return
 try{s=A.n(t.N,t.K)
 J.kB(s,"game","canominoes")
 J.aJS(s,b)
-J.kB(s,"version","Version 1.1.0")
+J.kB(s,"version","Version 1.1.1")
 r=s
 if(n!=null)n.$2(a,r)
 else if($.aCF.length<50)$.aCF.push(new A.W(a,r))}catch(o){}},
@@ -8651,7 +8651,7 @@ m=n.iE()
 l=m==null?null:m.h(0,"version")
 if(typeof l!="string"||l.length===0){q=!0
 s=1
-break}q=l==="Version 1.1.0"
+break}q=l==="Version 1.1.1"
 s=1
 break
 p=2
@@ -50938,7 +50938,7 @@ n=A.aMQ(15,20,new A.Uh(n.fr,q),"Privacy Policy",this.d)
 m=A.a9("POWERED BY",q,q,q,q,A.aj(q,q,m,q,q,q,q,q,p,q,q,11,q,q,B.v,q,1,!0,q,0.9,q,q,q,q,q,q),q,q)
 s=o?"assets/icons/cira-darkmode.svg":"assets/icons/cira-logo.svg"
 r=t.p
-return A.bI(A.a([n,B.cA,B.CA,B.d3,A.fC(A.bI(A.a([m,B.b7,A.lm(s,q,B.bC,30,new A.atb(),q,q)],r),B.u,B.l,B.p),new A.atc(),B.q2,"Powered by CIRA",!1),B.bX,A.a9("Canominoes version "+B.c.hL("Version 1.1.0","Version ",""),q,q,q,q,l,q,q),B.bt,A.a9("\xa9 2026 Canuckle Games",q,q,q,q,l,q,q)],r),B.u,B.l,B.p)}}
+return A.bI(A.a([n,B.cA,B.CA,B.d3,A.fC(A.bI(A.a([m,B.b7,A.lm(s,q,B.bC,30,new A.atb(),q,q)],r),B.u,B.l,B.p),new A.atc(),B.q2,"Powered by CIRA",!1),B.bX,A.a9("Canominoes version "+B.c.hL("Version 1.1.1","Version ",""),q,q,q,q,l,q,q),B.bt,A.a9("\xa9 2026 Canuckle Games",q,q,q,q,l,q,q)],r),B.u,B.l,B.p)}}
 A.atc.prototype={
 $0(){return A.nD("https://www.cira.ca?utm_source=Website&utm_medium=Banner&utm_campaign=Canuckle")},
 $S:0}

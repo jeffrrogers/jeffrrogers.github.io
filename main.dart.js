@@ -9267,7 +9267,7 @@ h.a=h.a+("\n["+Date.now()+"] - "+f)
 A.mK().$1("\n["+Date.now()+"] - "+f)
 l=m.jb()
 if(l!=null){k=new A.ahL(l.h(0,"version"))
-h=k.a==="Version 4.1.1"
+h=k.a==="Version 4.1.2"
 q=h
 s=1
 break}q=!0
@@ -51442,7 +51442,7 @@ ez(a,b){var s,r,q,p,o,n,m,l,k
 try{o=A.n(t.N,t.K)
 o.l(0,"game","canuckle")
 o.A(0,b)
-o.l(0,"version","Version 4.1.1")
+o.l(0,"version","Version 4.1.2")
 s=o
 r=null
 if(r!=null){r.$2(a,s)
@@ -57206,7 +57206,7 @@ n.push(B.b7)
 n.push(new A.e0(!0,r,h))
 return A.b6(h,i.Ie(A.aN(n,B.ah,B.k,B.m)),!1,h,h,!1,!1,h,h,h,h,h,h,h,h,"Linked Email "+e+", (Only used for account recovery purposes.)",h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h,h)},
 aaF(a){var s=this,r=null,q="Sync to another User ID",p="Privacy Policy",o=A.d5(A.S($.C?4289242270:4284373847),1.3,13),n=s.gZT(),m=t.p
-return new A.uq("Settings",r,new A.j9(B.eC,n,"Close settings",40,r),A.aN(A.a([s.vs("Display",A.a([s.aoT("Dark Theme",new A.av4(s),"Dark theme",$.C),s.Ap("For improved colour vision","High Contrast Mode",new A.av5(s),"High contrast mode, for improved colour vision",$.c2),s.Ap("The burst of maple leaves when you solve the puzzle","Celebrate a solve",new A.av6(s),"Celebrate a solve, the burst of maple leaves when you solve the puzzle",$.pn),s.adG()],m)),B.hP,s.vs("Gameplay",A.a([s.Ap("Revealed hints must be used in subsequent guesses","Hard Mode",new A.av7(s),"Hard mode, any revealed hints must be used in subsequent guesses",$.kD)],m)),B.hP,s.vs("Account",A.a([s.apX(),s.aiH(),s.aiG("Use your progress from another device",q,new A.av8(),q)],m)),B.hP,s.vs("Support",A.a([s.Hq("Tips on Ko-fi keep the games free",A.dB("assets/kofi.svg",r,r,r,r,28),"Buy Canuckle a coffee",new A.av9(),"Buy Canuckle a coffee on Ko-fi")],m)),B.hP,s.vs("Feedback",A.a([s.Hq("info@canucklegame.ca",new A.ep(B.GQ,22,A.fm(),2.2,r),"Email",s.ga4L(),"Email Canuckle")],m)),B.hQ,A.aN(A.a([A.j6(15,38,r,p,B.a6A,new A.ava(s,a),B.qn,p,B.ce,r),B.cD,B.CW,B.d0,new A.CB(n,r),B.bB,A.b6(r,A.aN(A.a([A.a0("Canuckle "+"Version 4.1.1".toLowerCase(),r,r,r,r,o,r,r),B.b7,A.a0("\xa9 2026 Canuckle Games",r,r,r,r,o,r,r)],m),B.o,B.k,B.m),!1,r,r,!0,!1,r,r,r,r,r,r,r,r,"Canuckle "+"Version 4.1.1".toLowerCase()+"\n\xa9 2026 Canuckle Games",r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r)],m),B.o,B.k,B.m)],m),B.ah,B.k,B.m),n,r)}}
+return new A.uq("Settings",r,new A.j9(B.eC,n,"Close settings",40,r),A.aN(A.a([s.vs("Display",A.a([s.aoT("Dark Theme",new A.av4(s),"Dark theme",$.C),s.Ap("For improved colour vision","High Contrast Mode",new A.av5(s),"High contrast mode, for improved colour vision",$.c2),s.Ap("The burst of maple leaves when you solve the puzzle","Celebrate a solve",new A.av6(s),"Celebrate a solve, the burst of maple leaves when you solve the puzzle",$.pn),s.adG()],m)),B.hP,s.vs("Gameplay",A.a([s.Ap("Revealed hints must be used in subsequent guesses","Hard Mode",new A.av7(s),"Hard mode, any revealed hints must be used in subsequent guesses",$.kD)],m)),B.hP,s.vs("Account",A.a([s.apX(),s.aiH(),s.aiG("Use your progress from another device",q,new A.av8(),q)],m)),B.hP,s.vs("Support",A.a([s.Hq("Tips on Ko-fi keep the games free",A.dB("assets/kofi.svg",r,r,r,r,28),"Buy Canuckle a coffee",new A.av9(),"Buy Canuckle a coffee on Ko-fi")],m)),B.hP,s.vs("Feedback",A.a([s.Hq("info@canucklegame.ca",new A.ep(B.GQ,22,A.fm(),2.2,r),"Email",s.ga4L(),"Email Canuckle")],m)),B.hQ,A.aN(A.a([A.j6(15,38,r,p,B.a6A,new A.ava(s,a),B.qn,p,B.ce,r),B.cD,B.CW,B.d0,new A.CB(n,r),B.bB,A.b6(r,A.aN(A.a([A.a0("Canuckle "+"Version 4.1.2".toLowerCase(),r,r,r,r,o,r,r),B.b7,A.a0("\xa9 2026 Canuckle Games",r,r,r,r,o,r,r)],m),B.o,B.k,B.m),!1,r,r,!0,!1,r,r,r,r,r,r,r,r,"Canuckle "+"Version 4.1.2".toLowerCase()+"\n\xa9 2026 Canuckle Games",r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r,r)],m),B.o,B.k,B.m)],m),B.ah,B.k,B.m),n,r)}}
 A.avu.prototype={
 $1(a){var s=this.a.r
 s===$&&A.b()

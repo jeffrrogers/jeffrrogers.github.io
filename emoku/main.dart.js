@@ -108295,7 +108295,7 @@ for(q=0;q<125;++q){p=B.rz[q]
 o.l(0,p.a,p)}return o})
 s($,"biK","AA",()=>new A.CE(B.b.gP(B.ci).a,A.b2_(B.b.gP(B.ci).c,!0,t.N),$.aE()))
 s($,"biL","aZi",()=>{var q=$.aNR(),p=$.AA()
-return new A.ao1("emoku","Emoku","Emoku - A daily emoji sudoku","flutter.emoku.","emokuUserData","emoku","Version 1.0.0","canucklegame.ca/emoku","\ud83e\udde9",q,A.bcx(),p,B.KV,B.GH,new A.aHT(),new A.aHU(),new A.aHV(),B.W4,p.gauw(),new A.ao6("Emoji set","Pick the emojis on the board",new A.aHW(),new A.aHX()))})
+return new A.ao1("emoku","Emoku","Emoku - A daily emoji sudoku","flutter.emoku.","emokuUserData","emoku","Version 1.0.1","canucklegame.ca/emoku","\ud83e\udde9",q,A.bcx(),p,B.KV,B.GH,new A.aHT(),new A.aHU(),new A.aHV(),B.W4,p.gauw(),new A.ao6("Emoji set","Pick the emojis on the board",new A.aHW(),new A.aHX()))})
 s($,"biU","aNR",()=>A.ha(2026,11,12,0,0,0,0))
 s($,"bh5","aYl",()=>A.ha(2023,10,16,0,0,0,0))
 s($,"be7","a4x",()=>new A.N())
