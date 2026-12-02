@@ -1,11 +1,11 @@
 // Log tab: recent admin changes with what they changed, and Restore.
 
-import { h, clear, modal, toast, fmtTime, availabilityGate } from '../ui.js?v=202612011426';
-import { loadLog, restoreLogEntry } from '../store.js?v=202612011426';
-import { decodeAnswer } from '../codec.js?v=202612011426';
-import { loadAll, availabilityMessages } from '../context.js?v=202612011426';
-import { GAMES } from '../dates.js?v=202612011426';
-import { duoPlays } from '../duoSwap.js?v=202612011426';
+import { h, clear, modal, toast, fmtTime, availabilityGate } from '../ui.js?v=202612020117';
+import { loadLog, restoreLogEntry } from '../store.js?v=202612020117';
+import { decodeAnswer } from '../codec.js?v=202612020117';
+import { loadAll, availabilityMessages } from '../context.js?v=202612020117';
+import { GAMES } from '../dates.js?v=202612020117';
+import { duoPlays } from '../duoSwap.js?v=202612020117';
 
 const RESTORABLE = new Set(['add', 'edit', 'swap', 'import', 'restore', 'versions', 'featured-swap', 'canoku-pool']);
 

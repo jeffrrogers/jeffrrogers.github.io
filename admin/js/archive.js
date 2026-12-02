@@ -14,8 +14,8 @@
 //    result straight from newUserData (functions/src/games.js)
 //  - anything with a missing or unreadable lastUpdated
 
-import { FORMAT_VERSION } from './packedGames.js?v=202612011426';
-import { isSeedId } from './seed/accounts.js?v=202612011426';
+import { FORMAT_VERSION } from './packedGames.js?v=202612020117';
+import { isSeedId } from './seed/accounts.js?v=202612020117';
 
 // Firestore is shared by production and the sandbox, so archiving a real
 // account from the sandbox admin archives it for production players too.
