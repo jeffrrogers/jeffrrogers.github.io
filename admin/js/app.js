@@ -1,25 +1,25 @@
 // Canuckle Admin: sign-in gate, header and tabs.
 
-import { h, clear, toast } from './ui.js?v=202612020117';
-import { ADMIN_EMAILS, SITE_LABEL, IS_SANDBOX } from './config.js?v=202612020117';
-import { OFFSET_WEEKS } from './launch.js?v=202612020117';
-import { onUser, signIn, signOut } from './firebase.js?v=202612020117';
-import { ctx, loadAll, loadWords } from './context.js?v=202612020117';
-import { renderPuzzles } from './views/puzzles.js?v=202612020117';
-import { renderDuo } from './views/duo.js?v=202612020117';
-import { renderRunway } from './views/runway.js?v=202612020117';
-import { renderCleanup } from './views/cleanup.js?v=202612020117';
-import { renderArchive } from './views/archive.js?v=202612020117';
-import { renderModeration } from './views/moderation.js?v=202612020117';
-import { renderCanokuCleanup } from './views/canokuCleanup.js?v=202612020117';
-import { renderLog } from './views/log.js?v=202612020117';
-import { renderRepair } from './views/repair.js?v=202612020117';
-import { renderCanagrams } from './views/canagrams.js?v=202612020117';
-import { renderCanoggle } from './views/canoggle.js?v=202612020117';
-import { renderCanatiles } from './views/canatiles.js?v=202612020117';
-import { renderVersions } from './views/versions.js?v=202612020117';
-import { renderSeed } from './views/seed.js?v=202612020117';
-import { renderAnalytics } from './views/analytics.js?v=202612020117';
+import { h, clear, toast } from './ui.js?v=202612020819';
+import { ADMIN_EMAILS, SITE_LABEL, IS_SANDBOX } from './config.js?v=202612020819';
+import { OFFSET_WEEKS } from './launch.js?v=202612020819';
+import { onUser, signIn, signOut } from './firebase.js?v=202612020819';
+import { ctx, loadAll, loadWords } from './context.js?v=202612020819';
+import { renderPuzzles } from './views/puzzles.js?v=202612020819';
+import { renderDuo } from './views/duo.js?v=202612020819';
+import { renderRunway } from './views/runway.js?v=202612020819';
+import { renderCleanup } from './views/cleanup.js?v=202612020819';
+import { renderArchive } from './views/archive.js?v=202612020819';
+import { renderModeration } from './views/moderation.js?v=202612020819';
+import { renderCanokuCleanup } from './views/canokuCleanup.js?v=202612020819';
+import { renderLog } from './views/log.js?v=202612020819';
+import { renderRepair } from './views/repair.js?v=202612020819';
+import { renderCanagrams } from './views/canagrams.js?v=202612020819';
+import { renderCanoggle } from './views/canoggle.js?v=202612020819';
+import { renderCanatiles } from './views/canatiles.js?v=202612020819';
+import { renderVersions } from './views/versions.js?v=202612020819';
+import { renderSeed } from './views/seed.js?v=202612020819';
+import { renderAnalytics } from './views/analytics.js?v=202612020819';
 
 const TABS = [
   ['canuckle', 'Canuckle'],

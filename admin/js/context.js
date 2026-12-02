@@ -1,9 +1,9 @@
 // The loaded data the views share, and lookups derived from it.
 
-import { loadPuzzles } from './store.js?v=202612020117';
-import { storedUpperCase } from './codec.js?v=202612020117';
-import { GAMES, isAvailable } from './dates.js?v=202612020117';
-import { WORD_LIST_URLS } from './config.js?v=202612020117';
+import { loadPuzzles } from './store.js?v=202612020819';
+import { storedUpperCase } from './codec.js?v=202612020819';
+import { GAMES, isAvailable } from './dates.js?v=202612020819';
+import { WORD_LIST_URLS } from './config.js?v=202612020819';
 
 export const ctx = {
   puzzles: { canuckle: new Map(), plus: new Map(), duo: new Map() },
