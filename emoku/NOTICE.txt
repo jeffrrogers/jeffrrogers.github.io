@@ -14,7 +14,12 @@ emoji, every colour moved to one hue so the emoji matches its colour slot
 emoji_u0039_20e3 with the key recoloured to each slot's colour):
 alien_green.svg (from emoji_u1f47d), asteroid_brown.svg (emoji_u1faa8),
 frisbee_purple.svg (emoji_u1f94f), note_blue.svg (emoji_u1f3b5) and
-notes_purple.svg (emoji_u1f3b6).
+notes_purple.svg (emoji_u1f3b6). Two more have only some parts recoloured:
+sled_purple.svg (emoji_u1f6f7; the slats and runners made purple) and
+clown_orange.svg (emoji_u1f921; the hair and mouth paint made orange),
+wizard_blue.svg (emoji_u1f9d9_200d_2642; the hat and robe made blue),
+angry_red.svg (emoji_u1f621; the face made red) and crab_red.svg
+(emoji_u1f980; the shell made red).
 
 maple_red.svg and hockey_black.svg are not Noto Emoji: they are Canoku's own
 art (Canuckle Games).
