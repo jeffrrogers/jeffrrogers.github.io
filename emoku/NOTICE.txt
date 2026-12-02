@@ -5,9 +5,17 @@ The emoji images in assets/emoji/ (and the logo and share image made from
 them, tools/emoku_logo.svg and web/images/emoku_*) are from Noto Emoji
 (https://github.com/googlefonts/noto-emoji, 2D/svg/), under the Apache
 License, Version 2.0, per that folder's LICENSE file, reproduced below.
-Changes: tools/clean_svgs.py removed Adobe Illustrator metadata from four of
-them (emoji_u1f3a9, emoji_u1f433, emoji_u1f43b_200d_2744, emoji_u1f952);
-what is drawn is unchanged.
+Changes: tools/clean_svgs.py removed Adobe Illustrator metadata from some of
+them (emoji_u1f3a9, emoji_u1f433, emoji_u1f43b_200d_2744, emoji_u1f952,
+emoji_u1f369, emoji_u1f3d3, emoji_u1f573, emoji_u1f680, emoji_u1f94d,
+emoji_u1fa90); what is drawn is unchanged. Five are recoloured copies of Noto
+emoji, every colour moved to one hue so the emoji matches its colour slot:
+alien_green.svg (from emoji_u1f47d), asteroid_brown.svg (emoji_u1faa8),
+frisbee_purple.svg (emoji_u1f94f), note_blue.svg (emoji_u1f3b5) and
+notes_purple.svg (emoji_u1f3b6).
+
+maple_red.svg and hockey_black.svg are not Noto Emoji: they are Canoku's own
+art (Canuckle Games).
 
 --------------------------------------------------------------------------
 noto-emoji/2D/svg/LICENSE:
