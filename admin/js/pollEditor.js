@@ -5,11 +5,11 @@
 // Votes decide what may change: until they've been checked, and once anyone
 // has voted, only the wording can be edited.
 
-import { h, clear } from './ui.js?v=202612020819';
-import { loadPollVotes } from './store.js?v=202612020819';
+import { h, clear } from './ui.js?v=202612030758';
+import { loadPollVotes } from './store.js?v=202612030758';
 import {
   pollOf, votesOf, resultsLine, pollToSave, validatePoll, POLL_KEYS, MIN_ANSWERS, MAX_ANSWERS,
-} from './polls.js?v=202612020819';
+} from './polls.js?v=202612030758';
 
 const INTRO = {
   canuckle: 'A poll shows under the fun fact once a player finishes the puzzle.',

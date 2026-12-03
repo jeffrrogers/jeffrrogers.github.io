@@ -2,26 +2,26 @@
 // transaction that also writes an adminLog entry with the docs before and
 // after, so any edit, swap or import can be restored from the Log tab.
 
-import { sdk, currentEmail } from './firebase.js?v=202612020819';
-import { GAMES } from './dates.js?v=202612020819';
-import { decodeAnswer } from './codec.js?v=202612020819';
+import { sdk, currentEmail } from './firebase.js?v=202612030758';
+import { GAMES } from './dates.js?v=202612030758';
+import { decodeAnswer } from './codec.js?v=202612030758';
 import {
   PLAYER_COLLECTIONS, GAMES_SUBCOLLECTION_PARENTS, MAX_GAMES, queryCutoff, accountVerdict, quickVerdict,
-} from './cleanup.js?v=202612020819';
-import { pool } from './pool.js?v=202612020819';
+} from './cleanup.js?v=202612030758';
+import { pool } from './pool.js?v=202612030758';
 import {
   ARCHIVE_COLLECTION, ARCHIVE_BATCH, RESTORE_IN_PRODUCTION, archiveCutoff, archiveVerdict, archivedDoc, archiveStep, chunk,
-} from './archive.js?v=202612020819';
-import { allSeedIds } from './seed/accounts.js?v=202612020819';
-import { repairAccount } from './repair.js?v=202612020819';
-import { VOTES_COLLECTION } from './polls.js?v=202612020819';
-import { isSeedId } from './seed/accounts.js?v=202612020819';
-import { isTs } from './seed/shapes.js?v=202612020819';
-import { withZeroCounts } from './duoSwap.js?v=202612020819';
-import { puzzleSource, hasPool, poolDocs, docIdFor, samePoolDoc } from './canokuPool.js?v=202612020819';
+} from './archive.js?v=202612030758';
+import { allSeedIds } from './seed/accounts.js?v=202612030758';
+import { repairAccount } from './repair.js?v=202612030758';
+import { VOTES_COLLECTION } from './polls.js?v=202612030758';
+import { isSeedId } from './seed/accounts.js?v=202612030758';
+import { isTs } from './seed/shapes.js?v=202612030758';
+import { withZeroCounts } from './duoSwap.js?v=202612030758';
+import { puzzleSource, hasPool, poolDocs, docIdFor, samePoolDoc } from './canokuPool.js?v=202612030758';
 import {
   ARCHIVES, buildChunks, chunkChanges, patchChunk, chunkDiff, byChunkStart,
-} from './archiveSummary.js?v=202612020819';
+} from './archiveSummary.js?v=202612030758';
 
 // ---- Puzzles --------------------------------------------------------------
 
@@ -915,6 +915,41 @@ export async function scanAccounts({ beforeMs = null, onPage, shouldStop } = {})
   const base = beforeMs
     ? [coll, fs.where('lastUpdated', '<', beforeMs), fs.orderBy('lastUpdated'), fs.limit(300)]
     : [coll, fs.orderBy(fs.documentId()), fs.limit(300)];
+  let last = null;
+  for (;;) {
+    if (shouldStop?.()) return;
+    const q = last ? fs.query(...base, fs.startAfter(last)) : fs.query(...base);
+    const snap = await fs.getDocs(q);
+    if (snap.empty) return;
+    await onPage(snap.docs.map((d) => ({ id: d.id, data: d.data() })));
+    last = snap.docs[snap.docs.length - 1];
+    if (snap.size < 300) return;
+  }
+}
+
+/**
+ * Find account tab: the newUserData docs whose [streakField] ('streak' or
+ * 'plusStreak') is one of [values] (at most 30), 300 a page. One read per doc
+ * found; the single-field index Firestore keeps by default serves it.
+ */
+export async function findByStreak(streakField, values, { onPage, shouldStop } = {}) {
+  const { fs, db } = await sdk();
+  const base = [fs.collection(db, 'newUserData'), fs.where(streakField, 'in', values), fs.orderBy(fs.documentId()), fs.limit(300)];
+  return pageThrough(fs, base, { onPage, shouldStop });
+}
+
+/**
+ * Find account tab's wider search: every newUserData doc saved at or after
+ * [sinceMs], 300 a page. One read per doc: on a recent puzzle that's every
+ * account played since.
+ */
+export async function scanUpdatedSince(sinceMs, { onPage, shouldStop } = {}) {
+  const { fs, db } = await sdk();
+  const base = [fs.collection(db, 'newUserData'), fs.where('lastUpdated', '>=', sinceMs), fs.orderBy('lastUpdated'), fs.limit(300)];
+  return pageThrough(fs, base, { onPage, shouldStop });
+}
+
+async function pageThrough(fs, base, { onPage, shouldStop }) {
   let last = null;
   for (;;) {
     if (shouldStop?.()) return;
