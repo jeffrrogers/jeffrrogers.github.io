@@ -12,12 +12,12 @@
 // explicit ?sandboxOffsetWeeks=N on the admin URL previews shifted dates for
 // that page load only; it is never read from or saved to localStorage.
 
-import { IS_SANDBOX } from './config.js?v=202612030758';
+import { IS_SANDBOX } from './config.js?v=202612031746';
 
 // Games the arena keeps off production until their switch (Firestore
 // arenaConfig/games, onProduction) is on: js/config.js SANDBOX_ONLY in the
 // arena. Keep the two in step (admin/tests/run.mjs checks).
-export const SANDBOX_ONLY = ['canatiles', 'canundrum', 'canamaze'];
+export const SANDBOX_ONLY = ['canatiles', 'canundrum', 'canamaze', 'cansearch'];
 
 // Features the arena keeps off production until their switch (the same
 // onProduction map, keyed by feature id) is on: js/config.js
@@ -34,6 +34,7 @@ export const LAUNCH_DATE = {
   canatiles: [2026, 11, 18], // a Wednesday
   canundrum: [2026, 11, 23], // a Monday
   canamaze: [2026, 11, 24],
+  cansearch: [2026, 12, 7], // provisional (sandbox prototype)
 };
 
 

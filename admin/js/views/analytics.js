@@ -2,11 +2,11 @@
 // the Data API (analytics.js). Read-only; needs a Google Analytics token from
 // a "Connect" popup once an hour (firebase.js analyticsToken).
 
-import { h, clear, sortHead } from '../ui.js?v=202612030758';
-import { USE_EMULATOR, GA_PROPERTY_ID } from '../config.js?v=202612030758';
-import { analyticsToken, dropAnalyticsToken } from '../firebase.js?v=202612030758';
-import { PRESETS, customRange, fetchLevelTable, fmtDuration } from '../analytics.js?v=202612030758';
-import { nextSort, sortRows } from '../sort.js?v=202612030758';
+import { h, clear, sortHead } from '../ui.js?v=202612031746';
+import { USE_EMULATOR, GA_PROPERTY_ID } from '../config.js?v=202612031746';
+import { analyticsToken, dropAnalyticsToken } from '../firebase.js?v=202612031746';
+import { PRESETS, customRange, fetchLevelTable, fmtDuration } from '../analytics.js?v=202612031746';
+import { nextSort, sortRows } from '../sort.js?v=202612031746';
 
 let range = PRESETS[0];
 let data = null; // {range, table} | {range, needsConnect} | {range, error}
