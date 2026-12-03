@@ -26,7 +26,8 @@ set's faces, each with one feature recoloured: heart_eyes_red.svg
 eyes and tongue), joy_blue.svg (emoji_u1f602; the tears),
 tongue_wink_orange.svg (emoji_u1f61c; the tongue), star_struck_purple.svg
 (emoji_u1f929; the star eyes) and halo_white.svg (emoji_u1f607; the halo
-made white, with a grey outline).
+made white, with a grey outline and its inner shading removed). Each
+changed file also says so in a comment at its top.
 
 maple_red.svg and hockey_black.svg are not Noto Emoji: they are Canoku's own
 art (Canuckle Games).
