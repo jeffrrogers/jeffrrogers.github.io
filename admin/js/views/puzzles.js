@@ -1,18 +1,18 @@
 // Canuckle and Canuckle+ tabs: the puzzle table, the editor (edit or add) and
 // swapping two puzzles.
 
-import { h, clear, modal, toast, issues, availabilityGate } from '../ui.js?v=202612032155';
+import { h, clear, modal, toast, issues, availabilityGate } from '../ui.js?v=202612032301';
 import {
   GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex, missingIndices, parseIndex,
-} from '../dates.js?v=202612032155';
-import { encodeAnswer } from '../codec.js?v=202612032155';
-import { segmentsToText, textToSegments, plainFact, duoFactOf } from '../facts.js?v=202612032155';
-import { validatePuzzle, puzzleFlags } from '../validate.js?v=202612032155';
-import { swapPayload } from '../swap.js?v=202612032155';
-import { savePuzzle, swapPuzzles, buildArchiveSummaries } from '../store.js?v=202612032155';
-import { ctx, loadGame, answerUses, duoUses, wordsFor, maxIndex, availabilityMessages } from '../context.js?v=202612032155';
-import { factCard, previewFrame, pollBlock, titleBar, themeLabel } from '../preview.js?v=202612032155';
-import { pollEditor } from '../pollEditor.js?v=202612032155';
+} from '../dates.js?v=202612032301';
+import { encodeAnswer } from '../codec.js?v=202612032301';
+import { segmentsToText, textToSegments, plainFact, duoFactOf } from '../facts.js?v=202612032301';
+import { validatePuzzle, puzzleFlags } from '../validate.js?v=202612032301';
+import { swapPayload } from '../swap.js?v=202612032301';
+import { savePuzzle, swapPuzzles, buildArchiveSummaries } from '../store.js?v=202612032301';
+import { ctx, loadGame, answerUses, duoUses, wordsFor, maxIndex, availabilityMessages } from '../context.js?v=202612032301';
+import { factCard, previewFrame, pollBlock, titleBar, themeLabel } from '../preview.js?v=202612032301';
+import { pollEditor } from '../pollEditor.js?v=202612032301';
 
 const PAGE = 150;
 const RUNWAY_WARN_DAYS = 30;

@@ -12,13 +12,13 @@
 // which runs both versions of each account (as seeded, and with the step
 // played: build(true)) through the Arena's own adapters and badge rules.
 
-import { GAMES, epochDay } from '../dates.js?v=202612032155';
-import { launchEd } from '../launch.js?v=202612032155';
-import { packedUpdate } from '../packedGames.js?v=202612032155';
+import { GAMES, epochDay } from '../dates.js?v=202612032301';
+import { launchEd } from '../launch.js?v=202612032301';
+import { packedUpdate } from '../packedGames.js?v=202612032301';
 import {
   ts, midnightOf, timeOn, weekdayOf, canuckleGame, duoGame, canuckleStats, duoStats, newUserStub,
   canokuStats, canokuSettings, canokuBoard, canokuSize,
-} from './shapes.js?v=202612032155';
+} from './shapes.js?v=202612032301';
 
 export const TESTERS = { JR: 'Jeff', MR: 'Mark' };
 

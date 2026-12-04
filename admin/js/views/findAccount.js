@@ -3,12 +3,12 @@
 // only: it lists matching User IDs; the player then uses Settings → "Sync to
 // another User ID" in Canuckle to get the account back.
 
-import { h, clear, toast } from '../ui.js?v=202612032155';
+import { h, clear, toast } from '../ui.js?v=202612032301';
 import {
   FIND_GAMES, parseShare, parseRow, rowEmoji, puzzleIndex, streakValues, playedSinceMs, checkAccount, isNear, sortFound,
-} from '../findAccount.js?v=202612032155';
-import { findByStreak, scanUpdatedSince } from '../store.js?v=202612032155';
-import { gameCount } from '../packedGames.js?v=202612032155';
+} from '../findAccount.js?v=202612032301';
+import { findByStreak, scanUpdatedSince } from '../store.js?v=202612032301';
+import { gameCount } from '../packedGames.js?v=202612032301';
 
 const state = {
   share: '',

@@ -14,7 +14,7 @@
 //    (savesVersion < 2): those saves can't be inspected from here
 //  - anything with a missing or unreadable lastUpdated
 
-import { gameCount } from './packedGames.js?v=202612032155';
+import { gameCount } from './packedGames.js?v=202612032301';
 
 export const MAX_GAMES = 10;
 export const DAY_MS = 86400000;
@@ -33,6 +33,7 @@ export const PLAYER_COLLECTIONS = [
   'mazeUserData',
   'cansearchUserData',
   'canopyUserData',
+  'cansweeperUserData',
   'plowUserData',
   'arenaUserData',
   // Friends & challenges (written by the Cloud Functions). An account with a
@@ -44,7 +45,7 @@ export const PLAYER_COLLECTIONS = [
 
 /** Games whose finished puzzles live in a `games` subcollection. */
 export const GAMES_SUBCOLLECTION_PARENTS = ['solitaireUserData', 'dominoUserData', 'chainUserData', 'anagramUserData', 'tilesUserData',
-  'rebusUserData', 'mazeUserData', 'cansearchUserData', 'canopyUserData', 'plowUserData'];
+  'rebusUserData', 'mazeUserData', 'cansearchUserData', 'canopyUserData', 'cansweeperUserData', 'plowUserData'];
 
 export function thresholdDays(totalGames) {
   return 10 + (Math.max(totalGames, 1) - 1) * 5;
@@ -101,7 +102,7 @@ function hasEmail(doc) {
  * The decision for one ID.
  * @param docs {newUserData, canokuUserData, solitaireUserData, dominoUserData,
  *   chainUserData, anagramUserData, tilesUserData, rebusUserData, mazeUserData,
- *   cansearchUserData, canopyUserData,
+ *   cansearchUserData, canopyUserData, cansweeperUserData,
  *   plowUserData, arenaUserData}: each doc's data, or null when missing
  * @param hasSubGames whether any `games` subcollection has a doc (or null when
  *   it wasn't checked, which keeps the account)

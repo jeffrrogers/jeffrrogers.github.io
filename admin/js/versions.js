@@ -26,6 +26,7 @@ export const VERSION_DOCS = [
   { doc: 'canamaze', name: 'Canamaze', path: 'canamaze/version.json', checks: true, latch: true },
   { doc: 'cansearch', name: 'CanSearch', path: 'cansearch/version.json', checks: true, latch: true },
   { doc: 'canopy', name: 'Canopy', path: 'canopy/version.json', checks: true, latch: true },
+  { doc: 'cansweeper', name: 'Cansweeper', path: 'cansweeper/version.json', checks: true, latch: true },
 ];
 
 /** What a doc naming a build the site doesn't serve does to open tabs. */

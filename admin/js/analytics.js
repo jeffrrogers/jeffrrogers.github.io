@@ -7,7 +7,7 @@
 // admin/tests/run.mjs. Analytics only runs on *.canucklegame.ca, so sandbox
 // plays never show up here.
 
-import { GA_PROPERTY_ID } from './config.js?v=202612032155';
+import { GA_PROPERTY_ID } from './config.js?v=202612032301';
 
 export const LEVEL_EVENTS = ['level_start', 'level_end'];
 
@@ -33,6 +33,7 @@ const LABELS = {
   canamaze: 'Canamaze',
   cansearch: 'CanSearch',
   canopy: 'Canopy',
+  cansweeper: 'Cansweeper',
   canadrift: 'Canadrift',
   arena: 'Arena',
 };
