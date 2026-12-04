@@ -2,26 +2,26 @@
 // transaction that also writes an adminLog entry with the docs before and
 // after, so any edit, swap or import can be restored from the Log tab.
 
-import { sdk, currentEmail } from './firebase.js?v=202612031746';
-import { GAMES } from './dates.js?v=202612031746';
-import { decodeAnswer } from './codec.js?v=202612031746';
+import { sdk, currentEmail } from './firebase.js?v=202612032155';
+import { GAMES } from './dates.js?v=202612032155';
+import { decodeAnswer } from './codec.js?v=202612032155';
 import {
   PLAYER_COLLECTIONS, GAMES_SUBCOLLECTION_PARENTS, MAX_GAMES, queryCutoff, accountVerdict, quickVerdict,
-} from './cleanup.js?v=202612031746';
-import { pool } from './pool.js?v=202612031746';
+} from './cleanup.js?v=202612032155';
+import { pool } from './pool.js?v=202612032155';
 import {
   ARCHIVE_COLLECTION, ARCHIVE_BATCH, RESTORE_IN_PRODUCTION, archiveCutoff, archiveVerdict, archivedDoc, archiveStep, chunk,
-} from './archive.js?v=202612031746';
-import { allSeedIds } from './seed/accounts.js?v=202612031746';
-import { repairAccount } from './repair.js?v=202612031746';
-import { VOTES_COLLECTION } from './polls.js?v=202612031746';
-import { isSeedId } from './seed/accounts.js?v=202612031746';
-import { isTs } from './seed/shapes.js?v=202612031746';
-import { withZeroCounts } from './duoSwap.js?v=202612031746';
-import { puzzleSource, hasPool, poolDocs, docIdFor, samePoolDoc } from './canokuPool.js?v=202612031746';
+} from './archive.js?v=202612032155';
+import { allSeedIds } from './seed/accounts.js?v=202612032155';
+import { repairAccount } from './repair.js?v=202612032155';
+import { VOTES_COLLECTION } from './polls.js?v=202612032155';
+import { isSeedId } from './seed/accounts.js?v=202612032155';
+import { isTs } from './seed/shapes.js?v=202612032155';
+import { withZeroCounts } from './duoSwap.js?v=202612032155';
+import { puzzleSource, hasPool, poolDocs, docIdFor, samePoolDoc } from './canokuPool.js?v=202612032155';
 import {
   ARCHIVES, buildChunks, chunkChanges, patchChunk, chunkDiff, byChunkStart,
-} from './archiveSummary.js?v=202612031746';
+} from './archiveSummary.js?v=202612032155';
 
 // ---- Puzzles --------------------------------------------------------------
 

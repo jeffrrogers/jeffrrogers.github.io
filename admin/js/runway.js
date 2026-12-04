@@ -14,12 +14,13 @@
 //   Canundrum    dailies_index.json "days" (canundrumSourceCode/lib/model/daily.dart)
 //   Canamaze     dailies_index.json "days" (canamazeSourceCode/lib/model/daily.dart)
 //   CanSearch    dailies_index.json "days" (wordsearchSourceCode/lib/model/daily.dart)
+//   Canopy       dailies_index.json "days" (candokuSourceCode/lib/model/daily.dart)
 //   Canagrams    dailies_index.json "days"
 //                (canagramsSourceCode/lib/model/daily.dart; extend with
 //                tools/generate_dailies.dart, see tools/PUZZLE_GENERATION.md)
 
-import { epochDay } from './dates.js?v=202612031746';
-import { launchEd } from './launch.js?v=202612031746';
+import { epochDay } from './dates.js?v=202612032155';
+import { launchEd } from './launch.js?v=202612032155';
 
 export const DAILY_GAMES = {
   canoku: {
@@ -74,6 +75,12 @@ export const DAILY_GAMES = {
     name: 'CanSearch',
     startEd: launchEd('cansearch'),
     file: 'cansearch/assets/assets/data/dailies_index.json',
+    afterEnd: 'Puzzles repeat from #1.',
+  },
+  canopy: {
+    name: 'Canopy',
+    startEd: launchEd('canopy'),
+    file: 'canopy/assets/assets/data/dailies_index.json',
     afterEnd: 'Puzzles repeat from #1.',
   },
 };

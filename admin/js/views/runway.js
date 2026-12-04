@@ -1,19 +1,19 @@
 // Days left tab: how far each daily game's puzzles run past today, and
 // Canoku's puzzle pool (importing one and turning it on).
 
-import { h, clear, modal, toast, issues } from '../ui.js?v=202612031746';
-import { GAMES, longDate, todayEpochDay, todayIndex } from '../dates.js?v=202612031746';
-import { DAILY_GAMES, dailyIndex, dailyEd, daysInFile } from '../runway.js?v=202612031746';
-import { GAME_SITES } from '../config.js?v=202612031746';
+import { h, clear, modal, toast, issues } from '../ui.js?v=202612032155';
+import { GAMES, longDate, todayEpochDay, todayIndex } from '../dates.js?v=202612032155';
+import { DAILY_GAMES, dailyIndex, dailyEd, daysInFile } from '../runway.js?v=202612032155';
+import { GAME_SITES } from '../config.js?v=202612032155';
 import {
   loadCanokuCount, importCanokuPool, setCanokuPool, compareCanokuPool, updateCanokuPool,
   loadArenaSwitches, setArenaSwitch, loadChallengeGate, setChallengeGate, collectionsWithPlayer, GATE_MODES,
-} from '../store.js?v=202612031746';
+} from '../store.js?v=202612032155';
 import {
   SANDBOX_ONLY, LAUNCH_DATE as ADMIN_LAUNCH_DATE, FEATURES_SANDBOX_ONLY, FEATURE_NAMES,
-} from '../launch.js?v=202612031746';
-import { parsePool, hasPool, lastFreshDay, docIdFor, poolDocs, poolDocReached } from '../canokuPool.js?v=202612031746';
-import { maxIndex } from '../context.js?v=202612031746';
+} from '../launch.js?v=202612032155';
+import { parsePool, hasPool, lastFreshDay, docIdFor, poolDocs, poolDocReached } from '../canokuPool.js?v=202612032155';
+import { maxIndex } from '../context.js?v=202612032155';
 
 const RUNWAY_WARN_DAYS = 30;
 
@@ -165,7 +165,7 @@ export function renderRunway(root, rerender) {
           h('td', {}, status(r))))))),
     h('p', { class: 'muted small' },
       'Canuckle, Canuckle+ and Duo count the puzzles saved in Firestore. Canoku uses canokuNewData/puzzleCount and its pool (below). ',
-      'Canolitaire, Canominoes, Canoggle, Canagrams, Canatiles, Canundrum, Canamaze and CanSearch read the puzzle files built into each game; a new batch counts once that game is deployed.'),
+      'Canolitaire, Canominoes, Canoggle, Canagrams, Canatiles, Canundrum, Canamaze, CanSearch and Canopy read the puzzle files built into each game; a new batch counts once that game is deployed.'),
     canokuSection(rerender),
     sandboxOnlySection(rerender),
     featuresSection(rerender));

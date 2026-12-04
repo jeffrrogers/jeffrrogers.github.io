@@ -3,16 +3,16 @@
 // facts and an optional poll for the day) and importing a schedule JSON
 // (canuckleSourceCode/tool/duo_schedule_year1.json).
 
-import { h, clear, modal, toast, issues, availabilityGate, sortHead } from '../ui.js?v=202612031746';
-import { nextSort, sortRows } from '../sort.js?v=202612031746';
-import { segmentsToText, textToSegments, sameFact, duoFactOf, duoFactsToSave } from '../facts.js?v=202612031746';
-import { GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex } from '../dates.js?v=202612031746';
-import { validateDuo } from '../validate.js?v=202612031746';
-import { savePuzzle, importDuo, applyDuoSwap, zeroDuoCounts } from '../store.js?v=202612031746';
-import { planDuoSwap, duoDocFor, plannedUses, withEditorFields, duoPlays, daysWithPlays } from '../duoSwap.js?v=202612031746';
-import { ctx, loadGame, duoUses, maxIndex, availabilityMessages } from '../context.js?v=202612031746';
-import { factCard, badgeChip, miniSwitch, previewFrame, pollBlock } from '../preview.js?v=202612031746';
-import { pollEditor } from '../pollEditor.js?v=202612031746';
+import { h, clear, modal, toast, issues, availabilityGate, sortHead } from '../ui.js?v=202612032155';
+import { nextSort, sortRows } from '../sort.js?v=202612032155';
+import { segmentsToText, textToSegments, sameFact, duoFactOf, duoFactsToSave } from '../facts.js?v=202612032155';
+import { GAMES, longDate, todayIndex, isAvailable, puzzlesAfterToday, nextIndex } from '../dates.js?v=202612032155';
+import { validateDuo } from '../validate.js?v=202612032155';
+import { savePuzzle, importDuo, applyDuoSwap, zeroDuoCounts } from '../store.js?v=202612032155';
+import { planDuoSwap, duoDocFor, plannedUses, withEditorFields, duoPlays, daysWithPlays } from '../duoSwap.js?v=202612032155';
+import { ctx, loadGame, duoUses, maxIndex, availabilityMessages } from '../context.js?v=202612032155';
+import { factCard, badgeChip, miniSwitch, previewFrame, pollBlock } from '../preview.js?v=202612032155';
+import { pollEditor } from '../pollEditor.js?v=202612032155';
 
 const PAGE = 150;
 // sort: a clicked column ({key, dir}, sort.js), or null for newest first
