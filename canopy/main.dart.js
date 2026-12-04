@@ -369,7 +369,7 @@ aMQ(a){var s,r,q=a.graphemeLayoutBounds,p=B.b.hB(q,t.i)
 q=p.a
 s=J.aU(q)
 r=p.$ti.y[1]
-return new A.o9(new A.B(r.a(s.h(q,0)),r.a(s.h(q,1)),r.a(s.h(q,2)),r.a(s.h(q,3))),new A.bD(J.ap(a.graphemeClusterTextRange.start),J.ap(a.graphemeClusterTextRange.end)),B.lt[J.ap(a.dir.value)])},
+return new A.o9(new A.B(r.a(s.h(q,0)),r.a(s.h(q,1)),r.a(s.h(q,2)),r.a(s.h(q,3))),new A.bD(J.ap(a.graphemeClusterTextRange.start),J.ap(a.graphemeClusterTextRange.end)),B.lu[J.ap(a.dir.value)])},
 b_m(a){var s,r,q,p,o=a.unresolvedCodepoints()
 o=t.Ly.b(o)?o:new A.dI(o,A.a0(o).i("dI<1,M>"))
 s=J.aU(o)
@@ -9694,7 +9694,7 @@ _.d=d
 _.e=e},
 aAB:function aAB(a,b){this.a=a
 this.b=b},
-aOk(a){var s,r,q=B.lx[a],p=A.aEk(q.a),o=q.a1B(p),n=A.Ox(p),m=A.a([],t.U_)
+aOk(a){var s,r,q=B.ls[a],p=A.aEk(q.a),o=q.a1B(p),n=A.Ox(p),m=A.a([],t.U_)
 for(s=p.a,s*=s,r=0;r<s;++r)m.push(o.t(0,r)?B.cy:B.bO)
 n.LD(m)
 return n},
@@ -32331,7 +32331,7 @@ Ng(a){var s,r,q,p,o,n,m,l=A.a([],t.Lx)
 for(s=a.a,r=J.aU(s),q=a.$ti.y[1],p=0;p<r.gH(s);++p){o=q.a(r.h(s,p))
 n=o.rect
 m=J.ap(o.dir.value)
-l.push(new A.eA(n[0],n[1],n[2],n[3],B.lt[m]))}return l},
+l.push(new A.eA(n[0],n[1],n[2],n[3],B.lu[m]))}return l},
 d3(a){var s,r,q=this.a
 q===$&&A.b()
 s=q.a.getGlyphPositionAtCoordinate(a.a,a.b)
@@ -39431,7 +39431,7 @@ o=A.cN(s.h(0,"textAlignIndex"))
 n=A.cN(s.h(0,"textDirectionIndex"))
 m=A.bN(s.h(0,"fontWeightIndex"))
 l=m!=null?A.aQh(m):"normal"
-p=new A.ane(new A.a8o(A.aco(s,"fontSize"),l,A.aP(s.h(0,"fontFamily")),B.Oz[o],B.lt[n],A.aco(s,"letterSpacing"),A.aco(s,"wordSpacing"),A.aco(s,"lineHeight")))
+p=new A.ane(new A.a8o(A.aco(s,"fontSize"),l,A.aP(s.h(0,"fontFamily")),B.Oz[o],B.lu[n],A.aco(s,"letterSpacing"),A.aco(s,"wordSpacing"),A.aco(s,"lineHeight")))
 break
 case"TextInput.clearClient":p=B.FV
 break
@@ -49227,9 +49227,9 @@ $S:406}
 A.hg.prototype={
 G(){return"PipSymbol."+this.b}}
 A.xK.prototype={
-a1B(a){var s,r,q,p,o,n,m=A.au(t.S)
-for(s=this.c,r=s.length,q=a.a,p=a.c,o=0;o<r;++o){n=s[o]
-m.D(0,n*q+p[n])}return m}}
+a1B(a){var s,r,q,p,o,n=A.au(t.S)
+for(s=this.c,r=a.a,q=a.c,p=0;p<3;++p){o=s[p]
+n.D(0,o*r+q[o])}return n}}
 A.aEp.prototype={
 $0(){var s=this.a,r=this.b
 $.bn().bj(s+" timed out after "+B.e.bD(r.a,1e6)+"s")
@@ -49555,7 +49555,7 @@ m.push(B.d6)
 c=A.a([],a3)
 for(o=d.db,s=0;s<7;++s){n=A.a([],a3)
 if(s>0)n.push(B.cC)
-l=B.lv[s]
+l=B.lw[s]
 n.push(new A.kN(1,B.cV,A.a8(l,e,e,e,e,new A.C(!0,o,e,"ClearSans",e,e,12,e,e,e,e,e,1.3,e,e,e,e,e,e,e,e,e,e,e,e,e),B.Y,e),e))
 B.b.B(c,n)}m.push(A.bY(c,B.u,B.l,B.p))
 m.push(B.bV)
@@ -50711,11 +50711,11 @@ h=A.bY(A.a([i,B.h5,A.dm(new A.hh(h,p.gUX(),!0,o,o),1)],g),B.u,B.l,B.p)
 i=m.db
 s=A.a8("Step "+(p.d+1)+" of 3",o,o,o,o,A.ah(o,o,i,o,o,o,o,o,n,o,o,12,o,o,o,o,1.3,!0,o,o,o,o,o,o,o,o),o,o)
 r=m.cy
-q=A.a8(B.lx[p.d].b,o,o,o,o,A.ah(o,o,r,o,o,o,o,o,n,o,o,15,o,o,o,o,1.35,!0,o,o,o,o,o,o,o,o),o,o)
+q=A.a8(B.ls[p.d].b,o,o,o,o,A.ah(o,o,r,o,o,o,o,o,n,o,o,15,o,o,o,o,1.35,!0,o,o,o,o,o,o,o,o),o,o)
 if(l==null)i=o
 else{i=A.ah(o,o,i,o,o,o,o,o,n,o,o,13,o,o,o,o,1.3,!0,o,o,o,o,o,o,o,o)
 i=new A.f_(B.ci,o,o,A.a8(l,2,B.at,o,o,i.cw(p.r===B.ny?m.dx:o),o,o),o)}i=A.a([s,B.bm,q,A.dG(i,40,o),new A.he(new A.aAT(p),o,p.gmN(),o)],g)
-if(B.lx[p.d].d)B.b.B(i,A.a([B.bm,A.ec(A.bY(A.a([A.j3(o,k===B.ac?o:p.gaeX(),A.aQG(),"Hint",44),B.h5,A.a8("Hint",o,o,o,o,A.ah(o,o,r,o,o,o,o,o,n,o,o,15,o,o,o,o,1.35,!0,o,o,o,o,o,o,o,o),o,o)],g),B.u,B.l,B.aa),o,o)],g))
+if(B.ls[p.d].d)B.b.B(i,A.a([B.bm,A.ec(A.bY(A.a([A.j3(o,k===B.ac?o:p.gaeX(),A.aQG(),"Hint",44),B.h5,A.a8("Hint",o,o,o,o,A.ah(o,o,r,o,o,o,o,o,n,o,o,15,o,o,o,o,1.35,!0,o,o,o,o,o,o,o,o),o,o)],g),B.u,B.l,B.aa),o,o)],g))
 return new A.id("How to play",i,h,j,o,!0,!1,o)}}
 A.aAR.prototype={
 $0(){var s=this.a
@@ -89663,7 +89663,7 @@ gv4(){return A.b7p()},
 adH(){if(this.x)return
 this.zg()},
 a1x(){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c=this,b=null,a=c.c
-if(a===-1||c.d===-1||c.b.length===0)return new A.oZ(b,b,B.ev,B.lu,c.b.length!==0)
+if(a===-1||c.d===-1||c.b.length===0)return new A.oZ(b,b,B.ev,B.lv,c.b.length!==0)
 if(!c.as){a=c.Ou(c.d,a)
 c.d=a
 c.c=c.Ou(c.c,a)}s=c.b[c.d].gq()
@@ -101815,6 +101815,13 @@ B.OF=s(["Arial"],t.s)
 B.OG=s([B.jQ,B.jR],A.Y("q<A_>"))
 B.OI=s(["BC","AD"],t.s)
 B.OJ=s(["-apple-system","BlinkMacSystemFont"],t.s)
+B.Nx=s([0,1,3],t.t)
+B.a6_=new A.xK("4~1000100011023333~2031","Every row, column and coloured region needs one leaf, and leaves can\u2019t touch, not even at a corner. Three are down. The faint crosses show where a leaf can\u2019t go. Tap the last free square twice to place the fourth.",B.Nx,!1)
+B.Ny=s([0,2,4],t.t)
+B.a60=new A.xK("5~1100011122111321333233444~20413","Tap a square once for a cross, your note that no leaf goes there. Drag across squares to cross out several at once. Try it, then place the last two leaves, or tap Next.",B.Ny,!1)
+B.Nw=s([0,1,2],t.t)
+B.a61=new A.xK("5~0004412244122241344433344~20314","Stuck? A hint puts a leaf where it belongs, or takes away one that doesn\u2019t. Press Hint for a leaf, then place the last one.",B.Nw,!0)
+B.ls=s([B.a6_,B.a60,B.a61],A.Y("q<xK>"))
 B.qD=s(["BlinkMacSystemFont"],t.s)
 B.OL=s([18,15,10,12,15,18,15,12,12],t.n)
 B.Uq=new A.e(0,6)
@@ -101941,7 +101948,7 @@ B.a3=new A.FU(0,"upstream")
 B.Py=s([B.a3,B.j],A.Y("q<FU>"))
 B.ay=new A.FZ(0,"rtl")
 B.V=new A.FZ(1,"ltr")
-B.lt=s([B.ay,B.V],A.Y("q<FZ>"))
+B.lu=s([B.ay,B.V],A.Y("q<FZ>"))
 B.d1=new A.fx(2,"solved")
 B.Y7=new A.a_(B.d1,"Solved")
 B.d0=new A.fx(1,"inProgress")
@@ -101993,7 +102000,7 @@ B.Qo=s([],t.wi)
 B.Qn=s([],A.Y("q<aM_<@>>"))
 B.Qd=s([],t.Vz)
 B.Qc=s([],t.Di)
-B.lu=s([],t.AO)
+B.lv=s([],t.AO)
 B.Qi=s([],t.D1)
 B.iu=s([],t.QF)
 B.Qp=s([],t.Lx)
@@ -102009,7 +102016,7 @@ B.Yi=new A.a_("twitter","https://twitter.com/canucklegame")
 B.XY=new A.a_("facebook","https://www.facebook.com/canucklegame")
 B.Y1=new A.a_("instagram","https://www.instagram.com/canucklegame")
 B.Qq=s([B.Yi,B.XY,B.Y1],t.Wy)
-B.lv=s(["S","M","T","W","T","F","S"],t.s)
+B.lw=s(["S","M","T","W","T","F","S"],t.s)
 B.qP=s(["J","F","M","A","M","J","J","A","S","O","N","D"],t.s)
 B.Yg=new A.a_("info@canucklegame.ca","mailto:info@canucklegame.ca")
 B.Yz=new A.a_("yollamedia.com/advertising-privacy","https://yollamedia.com/advertising-privacy")
@@ -102100,18 +102107,11 @@ B.YJ=new A.bw(859,-151,0)
 B.YA=new A.bw(111,98,95)
 B.Z4=new A.bw(-45,863,0)
 B.R9=s([B.Z5,B.YB,B.YI,B.YU,B.YH,B.YL,B.YW,B.Z1,B.YD,B.Z6,B.Z9,B.YQ,B.Z2,B.YS,B.YF,B.YX,B.Zb,B.Z_,B.YZ,B.Za,B.YY,B.YE,B.YR,B.Z3,B.YP,B.Z8,B.Z7,B.YC,B.Z0,B.YV,B.YK,B.YG,B.YT,B.YJ,B.YA,B.Z4],A.Y("q<+(M,M,M)>"))
-B.lw=s([!0,!1],t.HZ)
+B.lx=s([!0,!1],t.HZ)
 B.bO=new A.fO(".",0,"empty")
 B.fL=new A.fO("x",1,"cross")
 B.cy=new A.fO("L",2,"leaf")
 B.Rc=s([B.bO,B.fL,B.cy],t.U_)
-B.Nx=s([0,1,3],t.t)
-B.a6_=new A.xK("4~1000100011023333~2031","Every row, column and coloured region needs one leaf, and leaves can\u2019t touch, not even at a corner. Three are down. The faint crosses show where a leaf can\u2019t go. Tap the last free square twice to place the fourth.",B.Nx,!1)
-B.Ny=s([0,2,4],t.t)
-B.a60=new A.xK("5~1100011122111321333233444~20413","Tap a square once for a cross, your note that no leaf goes there. Drag across squares to cross out several at once. Try it, then place the last two leaves, or tap Next.",B.Ny,!1)
-B.Nw=s([0,1,2,3],t.t)
-B.a61=new A.xK("5~0004412244122241344433344~20314","Stuck? A hint puts a leaf where it belongs, or takes away one that doesn\u2019t. Press Hint to place the last leaf.",B.Nw,!0)
-B.lx=s([B.a6_,B.a60,B.a61],A.Y("q<xK>"))
 B.Rf=s(["pointerdown","pointermove","pointerleave","pointerup","pointercancel","touchstart","touchend","touchmove","touchcancel","mousedown","mousemove","mouseleave","mouseup","wheel"],t.s)
 B.Rk=s(["Before Christ","Anno Domini"],t.s)
 B.Ml=new A.fM(100)
@@ -103016,13 +103016,13 @@ B.a9z=new A.ds("canagrams",335.9,35.2,29.6,15.2)
 B.Pt=s([B.a9j,B.a9y,B.a9x,B.a9C,B.a9o,B.a9r,B.a9p,B.a9z],t.Je)
 B.lL=new A.c1([272,B.PD,330,B.QB,420,B.Pt],A.Y("c1<l,T<ds>>"))
 B.Ua={"zh-Hant":0,"zh-TW":1,"zh-MO":2,"zh-HK":3,ja:4,ko:5,zh:6,"zh-Hans":7,"zh-CN":8}
-B.ls=s(["Noto Sans TC"],t.s)
+B.lt=s(["Noto Sans TC"],t.s)
 B.PO=s(["Noto Sans HK","Noto Sans TC"],t.s)
 B.Ok=s(["Noto Sans JP"],t.s)
 B.NK=s(["Noto Sans KR"],t.s)
 B.qL=s(["Noto Sans SC"],t.s)
 B.Rg=s(["Noto Sans SC","Noto Sans TC"],t.s)
-B.iI=new A.bl(B.Ua,[B.ls,B.ls,B.ls,B.PO,B.Ok,B.NK,B.qL,B.qL,B.Rg],t.AH)
+B.iI=new A.bl(B.Ua,[B.lt,B.lt,B.lt,B.PO,B.Ok,B.NK,B.qL,B.qL,B.Rg],t.AH)
 B.U7={matrix:0,translate:1,scale:2,rotate:3,skewX:4,skewY:5}
 B.Tt=new A.bl(B.U7,[A.b73(),A.b78(),A.b75(),A.b74(),A.b76(),A.b77()],A.Y("bl<i,jq(T<M>,jq)>"))
 B.U4={Abort:0,Again:1,AltLeft:2,AltRight:3,ArrowDown:4,ArrowLeft:5,ArrowRight:6,ArrowUp:7,AudioVolumeDown:8,AudioVolumeMute:9,AudioVolumeUp:10,Backquote:11,Backslash:12,Backspace:13,BracketLeft:14,BracketRight:15,BrightnessDown:16,BrightnessUp:17,BrowserBack:18,BrowserFavorites:19,BrowserForward:20,BrowserHome:21,BrowserRefresh:22,BrowserSearch:23,BrowserStop:24,CapsLock:25,Comma:26,ContextMenu:27,ControlLeft:28,ControlRight:29,Convert:30,Copy:31,Cut:32,Delete:33,Digit0:34,Digit1:35,Digit2:36,Digit3:37,Digit4:38,Digit5:39,Digit6:40,Digit7:41,Digit8:42,Digit9:43,DisplayToggleIntExt:44,Eject:45,End:46,Enter:47,Equal:48,Escape:49,Esc:50,F1:51,F10:52,F11:53,F12:54,F13:55,F14:56,F15:57,F16:58,F17:59,F18:60,F19:61,F2:62,F20:63,F21:64,F22:65,F23:66,F24:67,F3:68,F4:69,F5:70,F6:71,F7:72,F8:73,F9:74,Find:75,Fn:76,FnLock:77,GameButton1:78,GameButton10:79,GameButton11:80,GameButton12:81,GameButton13:82,GameButton14:83,GameButton15:84,GameButton16:85,GameButton2:86,GameButton3:87,GameButton4:88,GameButton5:89,GameButton6:90,GameButton7:91,GameButton8:92,GameButton9:93,GameButtonA:94,GameButtonB:95,GameButtonC:96,GameButtonLeft1:97,GameButtonLeft2:98,GameButtonMode:99,GameButtonRight1:100,GameButtonRight2:101,GameButtonSelect:102,GameButtonStart:103,GameButtonThumbLeft:104,GameButtonThumbRight:105,GameButtonX:106,GameButtonY:107,GameButtonZ:108,Help:109,Home:110,Hyper:111,Insert:112,IntlBackslash:113,IntlRo:114,IntlYen:115,KanaMode:116,KeyA:117,KeyB:118,KeyC:119,KeyD:120,KeyE:121,KeyF:122,KeyG:123,KeyH:124,KeyI:125,KeyJ:126,KeyK:127,KeyL:128,KeyM:129,KeyN:130,KeyO:131,KeyP:132,KeyQ:133,KeyR:134,KeyS:135,KeyT:136,KeyU:137,KeyV:138,KeyW:139,KeyX:140,KeyY:141,KeyZ:142,KeyboardLayoutSelect:143,Lang1:144,Lang2:145,Lang3:146,Lang4:147,Lang5:148,LaunchApp1:149,LaunchApp2:150,LaunchAssistant:151,LaunchControlPanel:152,LaunchMail:153,LaunchScreenSaver:154,MailForward:155,MailReply:156,MailSend:157,MediaFastForward:158,MediaPause:159,MediaPlay:160,MediaPlayPause:161,MediaRecord:162,MediaRewind:163,MediaSelect:164,MediaStop:165,MediaTrackNext:166,MediaTrackPrevious:167,MetaLeft:168,MetaRight:169,MicrophoneMuteToggle:170,Minus:171,NonConvert:172,NumLock:173,Numpad0:174,Numpad1:175,Numpad2:176,Numpad3:177,Numpad4:178,Numpad5:179,Numpad6:180,Numpad7:181,Numpad8:182,Numpad9:183,NumpadAdd:184,NumpadBackspace:185,NumpadClear:186,NumpadClearEntry:187,NumpadComma:188,NumpadDecimal:189,NumpadDivide:190,NumpadEnter:191,NumpadEqual:192,NumpadMemoryAdd:193,NumpadMemoryClear:194,NumpadMemoryRecall:195,NumpadMemoryStore:196,NumpadMemorySubtract:197,NumpadMultiply:198,NumpadParenLeft:199,NumpadParenRight:200,NumpadSubtract:201,Open:202,PageDown:203,PageUp:204,Paste:205,Pause:206,Period:207,Power:208,PrintScreen:209,PrivacyScreenToggle:210,Props:211,Quote:212,Resume:213,ScrollLock:214,Select:215,SelectTask:216,Semicolon:217,ShiftLeft:218,ShiftRight:219,ShowAllWindows:220,Slash:221,Sleep:222,Space:223,Super:224,Suspend:225,Tab:226,Turbo:227,Undo:228,WakeUp:229,ZoomToggle:230}
@@ -103699,8 +103699,8 @@ B.mh=new A.x6(1,"nextLine")
 B.j1=new A.x6(2,"forward")
 B.j2=new A.x6(3,"backward")
 B.ev=new A.EU(2,"none")
-B.Bw=new A.oZ(null,null,B.ev,B.lu,!0)
-B.Bx=new A.oZ(null,null,B.ev,B.lu,!1)
+B.Bw=new A.oZ(null,null,B.ev,B.lv,!0)
+B.Bx=new A.oZ(null,null,B.ev,B.lv,!1)
 B.C=new A.p_(0,"next")
 B.K=new A.p_(1,"previous")
 B.P=new A.p_(2,"end")
@@ -105106,7 +105106,7 @@ return q})
 r($,"baY","aSJ",()=>{var q=A.Y("~(be<bd>)")
 return A.ac([B.a6f,A.aKn(!0),B.a62,A.aKn(!1),B.a6H,new A.RO(A.Dl(q)),B.a6y,new A.Qe(A.Dl(q)),B.a6C,new A.QW(A.Dl(q)),B.CO,new A.Bg(!1,A.Dl(q)),B.n5,A.aZU(),B.a6D,new A.R_(A.Dl(q)),B.a6W,new A.U1(A.Dl(q))],t.u,t.od)})
 s($,"b8g","aEs",()=>{var q,p,o,n=t.r,m=A.n(t.zU,n)
-for(q=A.Y("ai"),p=0;p<2;++p){o=B.lw[p]
+for(q=A.Y("ai"),p=0;p<2;++p){o=B.lx[p]
 m.B(0,A.ac([A.f9(B.aW,!1,!1,!1,o),B.ky,A.f9(B.aW,!1,!0,!1,o),B.kB,A.f9(B.aW,!0,!1,!1,o),B.kz,A.f9(B.aX,!1,!0,!1,o),B.fh,A.f9(B.aX,!0,!1,!1,o),B.kA],q,n))}m.m(0,B.BO,B.fg)
 m.m(0,B.jc,B.e7)
 m.m(0,B.jd,B.e8)
@@ -105162,7 +105162,7 @@ q.m(0,B.ms,B.i8)
 q.m(0,B.mt,B.i9)
 return q})
 s($,"b8m","aIk",()=>{var q,p,o,n=t.r,m=A.n(t.zU,n)
-for(q=A.Y("ai"),p=0;p<2;++p){o=B.lw[p]
+for(q=A.Y("ai"),p=0;p<2;++p){o=B.lx[p]
 m.B(0,A.ac([A.f9(B.aW,!1,!1,!1,o),B.ky,A.f9(B.aW,!0,!1,!1,o),B.kB,A.f9(B.aW,!1,!1,!0,o),B.kz,A.f9(B.aX,!1,!1,!1,o),B.fg,A.f9(B.aX,!0,!1,!1,o),B.fh,A.f9(B.aX,!1,!1,!0,o),B.kA],q,n))}m.m(0,B.jc,B.e7)
 m.m(0,B.jd,B.e8)
 m.m(0,B.je,B.eb)
@@ -105226,7 +105226,7 @@ q.m(0,B.ms,B.i8)
 q.m(0,B.mt,B.i9)
 return q})
 s($,"b8n","aIl",()=>{var q,p,o,n=t.r,m=A.n(t.zU,n)
-for(q=A.Y("ai"),p=0;p<2;++p){o=B.lw[p]
+for(q=A.Y("ai"),p=0;p<2;++p){o=B.lx[p]
 m.B(0,A.ac([A.f9(B.aW,!1,!1,!1,o),B.t,A.f9(B.aX,!1,!1,!1,o),B.t,A.f9(B.aW,!0,!1,!1,o),B.t,A.f9(B.aX,!0,!1,!1,o),B.t,A.f9(B.aW,!1,!0,!1,o),B.t,A.f9(B.aX,!1,!0,!1,o),B.t,A.f9(B.aW,!1,!1,!0,o),B.t,A.f9(B.aX,!1,!1,!0,o),B.t],q,n))}m.B(0,B.wN)
 for(n=$.a3E().gc5().gS(0);n.p();)m.m(0,n.gK(),B.t)
 m.m(0,B.BK,B.t)
@@ -105272,7 +105272,7 @@ s($,"bcy","aTR",()=>A.ad5(A.co([B.lF],t.E)))
 s($,"bdJ","aJ6",()=>{var q=t.K
 return new A.amr(new A.a4Z(A.n(q,A.Y("a3<c_>")),A.n(q,t.V4)))})
 s($,"bdL","aUq",()=>new A.ahj(A.n(t.N,A.Y("a3<c_?>?(c_?)"))))
-s($,"bdp","aUl",()=>new A.a6B("en_US",B.OI,B.Rk,B.qP,B.qP,B.qz,B.qz,B.qy,B.qy,B.qC,B.qC,B.qE,B.qE,B.lv,B.lv,B.Pn,B.R8,B.OC))
+s($,"bdp","aUl",()=>new A.a6B("en_US",B.OI,B.Rk,B.qP,B.qP,B.qz,B.qz,B.qy,B.qy,B.qC,B.qC,B.qE,B.qE,B.lw,B.lw,B.Pn,B.R8,B.OC))
 r($,"bbQ","aEE",()=>A.aNp("initializeDateFormatting(<locale>)",$.aUl()))
 r($,"bdl","aIY",()=>A.aNp("initializeDateFormatting(<locale>)",B.Te))
 s($,"bdc","aUj",()=>48)
