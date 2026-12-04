@@ -50708,7 +50708,7 @@ var s=this.c
 s.toString
 A.dJ(s).cq()},
 J(a){var s,r,q,p=this,o=null,n="ClearSans",m=a.V(t.h).f.gb1(),l=p.f,k=p.gmN().r,j=p.gale(),i=A.dm(new A.hh("Skip",j,!1,o,o),1),h=p.d+1<3?"Next":"Play",g=t.p
-h=A.bY(A.a([i,B.h5,A.dm(new A.hh(h,p.gUX(),!0,o,o),1)],g),B.u,B.l,B.p)
+h=A.bY(A.a([i,B.h5,A.dm(new A.hh(h,p.w?o:p.gUX(),!0,o,o),1)],g),B.u,B.l,B.p)
 i=m.db
 s=A.a8("Step "+(p.d+1)+" of 3",o,o,o,o,A.ah(o,o,i,o,o,o,o,o,n,o,o,12,o,o,o,o,1.3,!0,o,o,o,o,o,o,o,o),o,o)
 r=m.cy
