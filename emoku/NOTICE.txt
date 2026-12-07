@@ -21,7 +21,8 @@ clown_orange.svg (emoji_u1f921; the hair and mouth paint made orange),
 wizard_blue.svg (emoji_u1f9d9_200d_2642; the hat and robe made blue),
 angry_red.svg (emoji_u1f621; the face made red), crab_red.svg
 (emoji_u1f980; the shell made red), mushroom_red.svg (emoji_u1f344; the cap
-made red) candy_red.svg (emoji_u1f36c; the sweet made red), and the Smileys
+made red) candy_red.svg (emoji_u1f36c; the sweet made red),
+butterfly_purple.svg (emoji_u1f98b; the wings made purple), and the Smileys
 set's faces, each with one feature recoloured: heart_eyes_red.svg
 (emoji_u1f60d; the hearts), money_face_green.svg (emoji_u1f911; the dollar
 eyes and tongue), joy_blue.svg (emoji_u1f602; the tears),
