@@ -84,6 +84,8 @@
       column-gap: 14px;
     }
     .plus .cols { grid-template-columns: repeat(auto-fill, minmax(8.6em, 1fr)); }
+    .duo.by-number .cols { grid-template-columns: repeat(auto-fill, minmax(12.4em, 1fr)); }
+    .cols i { color: var(--muted); font-style: normal; margin: 0 -0.1em; }
     .cols h2 { grid-column: 1 / -1; scroll-margin-top: 240px; }
     .cols > div {
       break-inside: avoid; padding: 3px 0; border-bottom: 1px solid #f0f0f0;
@@ -115,7 +117,8 @@
       .controls, #letters, #again { display: none !important; }
       body { font-size: 10pt; }
       main { padding: 0; }
-      .cols, .plus .cols { display: block; columns: 6; column-gap: 12px; }
+      .cols, .plus .cols, .duo.by-number .cols { display: block; columns: 6; column-gap: 12px; }
+      .duo.by-number .cols { columns: 4; }
       .cols > div { border: 0; padding: 1px 0; }
       .cols b { font-size: 11pt; }
       .cols .n { font-size: 8pt; }
@@ -136,6 +139,7 @@
       <div class="seg" role="group" aria-label="Game">
         <button type="button" data-game="canuckle">Canuckle</button>
         <button type="button" data-game="plus">Canuckle+</button>
+        <button type="button" data-game="duo">Duo</button>
       </div>
       <div class="seg" role="group" aria-label="Order">
         <button type="button" data-view="number">By number</button>
@@ -170,6 +174,23 @@
     var CANUCKLE_START = epochDay(2022, 10, 4);
     var PLUS_START = epochDay(2025, 3, 31);
 
+    // Duo #1 (index 120001) is 2026-11-02. On the sandbox every launch date
+    // moves earlier by the testers' week offset, as in the game
+    // (lib/launch_dates.dart): ?sandboxOffsetWeeks=N, else the saved
+    // 'flutter.sandboxOffsetWeeks', else 5. This page only reads it.
+    var DUO_START = (function () {
+      var start = epochDay(2026, 11, 2);
+      var h = location.hostname;
+      if (!(/github\.io$/.test(h) || h === 'localhost' || h === '127.0.0.1')) return start;
+      function weeks(v) {
+        var s = String(v == null ? '' : v).trim().replace(/^"(-?\d+)"$/, '$1');
+        return /^-?\d+$/.test(s) ? +s : null;
+      }
+      var w = weeks(new URLSearchParams(location.search).get('sandboxOffsetWeeks'));
+      if (w == null) { try { w = weeks(localStorage.getItem('flutter.sandboxOffsetWeeks')); } catch (e) {} }
+      return start - 7 * (w == null ? 5 : w);
+    })();
+
     var GAMES = {
       canuckle: {
         name: 'Canuckle',
@@ -191,6 +212,17 @@
         indexForEd: function (ed) { return ed < PLUS_START ? null : Math.floor((ed - PLUS_START) / 7) + 60001; },
         label: function (i) { return i - 60000; },
         todayWord: 'this week’s word'
+      },
+      // A Duo day is two earlier Canuckle puzzles: its summary holds their
+      // numbers ({puzzles: {"<index>": [daily, daily]}}), read against
+      // Canuckle's answers.
+      duo: {
+        name: 'Canuckle Duo',
+        collection: 'canuckleDuoArchive',
+        edForIndex: function (i) { return DUO_START + i - 120001; },
+        indexForEd: function (ed) { return ed < DUO_START ? null : ed - DUO_START + 120001; },
+        label: function (i) { return i - 120000; },
+        todayWord: 'today’s words'
       }
     };
 
@@ -219,7 +251,7 @@
     }
     var params = new URLSearchParams(location.search);
     var state = {
-      game: params.get('plus') === 'true' ? 'plus' : setting('game', 'canuckle'),
+      game: params.get('plus') === 'true' ? 'plus' : params.get('duo') === 'true' ? 'duo' : setting('game', 'canuckle'),
       view: setting('view', 'number'),
       newestFirst: setting('newestFirst', false),
       showToday: setting('showToday', false),
@@ -228,11 +260,12 @@
     if (!GAMES[state.game]) state.game = 'canuckle';
     if (state.view !== 'az') state.view = 'number';
 
-    // ----- Data: {game: {index: WORD}}, cached so the page opens instantly -----
-    var answers = { canuckle: null, plus: null };
-    var fetchedAt = { canuckle: 0, plus: 0 };
-    var fetchedDay = { canuckle: 0, plus: 0 };
-    var failed = { canuckle: false, plus: false };
+    // ----- Data: {game: {index: WORD, or [WORD, WORD] for Duo}}, cached so
+    // the page opens instantly -----
+    var answers = { canuckle: null, plus: null, duo: null };
+    var fetchedAt = { canuckle: 0, plus: 0, duo: 0 };
+    var fetchedDay = { canuckle: 0, plus: 0, duo: 0 };
+    var failed = { canuckle: false, plus: false, duo: false };
     (function loadCache() {
       var c = setting('cache', null);
       if (!c) return;
@@ -246,22 +279,45 @@
       save('cache', c);
     }
 
-    var loading = {};
-    function refresh(game) {
-      if (loading[game]) return loading[game];
-      var url = DOCS + GAMES[game].collection + '?pageSize=100&key=' + API_KEY;
-      loading[game] = fetch(url, { cache: 'no-store' })
+    // Every entry of [field] in [collection]'s summary docs, by index.
+    function readSummaries(collection, field) {
+      return fetch(DOCS + collection + '?pageSize=100&key=' + API_KEY, { cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (j) {
           var out = {};
           (j.documents || []).forEach(function (doc) {
-            var map = doc.fields && doc.fields.answers && doc.fields.answers.mapValue;
+            var map = doc.fields && doc.fields[field] && doc.fields[field].mapValue;
             var f = (map && map.fields) || {};
-            Object.keys(f).forEach(function (k) {
-              var w = f[k].stringValue ? decode(f[k].stringValue) : '';
-              if (/^\d+$/.test(k) && w) out[k] = w;
-            });
+            Object.keys(f).forEach(function (k) { if (/^\d+$/.test(k)) out[k] = f[k]; });
           });
+          return out;
+        });
+    }
+    function decodeAll(entries) {
+      var out = {};
+      Object.keys(entries).forEach(function (k) {
+        var w = entries[k].stringValue ? decode(entries[k].stringValue) : '';
+        if (w) out[k] = w;
+      });
+      return out;
+    }
+
+    var loading = {};
+    function refresh(game) {
+      if (loading[game]) return loading[game];
+      var load = game === 'duo'
+        ? Promise.all([readSummaries('canuckleDuoArchive', 'puzzles'), readSummaries('canuckleArchive', 'answers')])
+          .then(function (r) {
+            var daily = decodeAll(r[1]), out = {};
+            Object.keys(r[0]).forEach(function (k) {
+              var picks = ((r[0][k].arrayValue || {}).values || []).map(function (v) { return daily[v.integerValue]; });
+              if (picks.length && picks.every(Boolean)) out[k] = picks;
+            });
+            return out;
+          })
+        : readSummaries(GAMES[game].collection, 'answers').then(decodeAll);
+      loading[game] = load
+        .then(function (out) {
           if (!Object.keys(out).length) throw new Error('no answers');
           answers[game] = out;
           fetchedAt[game] = Date.now();
@@ -291,9 +347,12 @@
     // ----- Rendering -----
     var el = function (id) { return document.getElementById(id); };
 
+    // The puzzles to show: {i, words: [WORD] (two for Duo), today}. With a
+    // search, a Duo day shows when either word matches.
     function visibleEntries() {
       var game = GAMES[state.game];
       var current = game.indexForEd(todayEd());
+      if (current == null) current = 0;
       var last = state.showToday ? current : current - 1;
       var all = answers[state.game] || {};
       var find = state.find;
@@ -301,9 +360,9 @@
       Object.keys(all).forEach(function (k) {
         var i = +k;
         if (i > last) return;
-        var w = all[k];
-        if (find && w.indexOf(find) < 0) return;
-        list.push({ i: i, w: w, today: i === current });
+        var words = [].concat(all[k]);
+        if (find && !words.some(function (w) { return w.indexOf(find) >= 0; })) return;
+        list.push({ i: i, words: words, today: i === current });
       });
       return { list: list, last: last, current: current };
     }
@@ -347,8 +406,20 @@
         status.textContent = through + '. Updates every day.';
       }
 
-      var n = v.list.length;
-      el('count').textContent = (n === 1 ? '1 word' : n.toLocaleString('en-CA') + ' words') +
+      // A to Z lists each word on its own (a Duo day's two separately, and
+      // with a search only the ones that match).
+      var items = v.list;
+      if (state.view === 'az') {
+        items = [];
+        v.list.forEach(function (e) {
+          e.words.forEach(function (w) {
+            if (!state.find || w.indexOf(state.find) >= 0) items.push({ i: e.i, words: [w], today: e.today });
+          });
+        });
+      }
+      var n = items.length;
+      var noun = state.game === 'duo' && state.view === 'number' ? 'puzzle' : 'word';
+      el('count').textContent = (n === 1 ? '1 ' + noun : n.toLocaleString('en-CA') + ' ' + noun + 's') +
         (state.find ? ' with “' + state.find + '”' : '');
 
       if (!n) {
@@ -357,24 +428,28 @@
         return;
       }
 
-      // One entry: "#12 WORD", the date in its tooltip (tap or hover).
+      // One entry: "#12 WORD" (Duo: "#12 WORD · WORD"), the date in its
+      // tooltip (tap or hover).
       function row(e) {
         return '<div' + (e.today ? ' class="today"' : '') + ' title="' + dateText(game.edForIndex(e.i)) +
-          '"><span class="n">#' + game.label(e.i) + '</span><b>' + e.w + '</b></div>';
+          '"><span class="n">#' + game.label(e.i) + '</span><b>' +
+          e.words.join('</b><i>·</i><b>') + '</b></div>';
       }
       var html = ['<div class="cols">'];
       if (state.view === 'number') {
         el('letters').hidden = true;
-        v.list.sort(function (a, b) { return state.newestFirst ? b.i - a.i : a.i - b.i; });
-        v.list.forEach(function (e) { html.push(row(e)); });
+        items.sort(function (a, b) { return state.newestFirst ? b.i - a.i : a.i - b.i; });
+        items.forEach(function (e) { html.push(row(e)); });
       } else {
-        // One run of columns for the whole alphabet, each letter's heading
-        // kept with its first word, so no column is left half empty.
-        v.list.sort(function (a, b) { return a.w < b.w ? -1 : a.w > b.w ? 1 : a.i - b.i; });
+        // Each letter's heading spans the row; the letter bar jumps to it.
+        items.sort(function (a, b) {
+          var x = a.words[0], y = b.words[0];
+          return x < y ? -1 : x > y ? 1 : a.i - b.i;
+        });
         var seen = {}, letter = '';
-        v.list.forEach(function (e) {
-          if (e.w[0] !== letter) {
-            letter = e.w[0];
+        items.forEach(function (e) {
+          if (e.words[0][0] !== letter) {
+            letter = e.words[0][0];
             seen[letter] = true;
             html.push('<h2 id="L-' + letter + '">' + letter + '</h2>');
           }
@@ -386,7 +461,7 @@
         el('letters').hidden = false;
       }
       html.push('</div>');
-      list.className = state.game === 'plus' ? 'plus' : '';
+      list.className = state.game + (state.view === 'number' ? ' by-number' : '');
       list.innerHTML = html.join('');
     }
 
